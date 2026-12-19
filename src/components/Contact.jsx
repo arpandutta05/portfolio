@@ -1,12 +1,29 @@
 import { Mail, Phone, Linkedin, Github, MapPin, Send } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Button } from "./ui/Button"
 import { Card, CardContent } from "./ui/Card"
 import ScrollReveal from "./ScrollReveal"
 import { Instagram } from "react-feather"
 
-const Contact = () => {
+const Contact = ({ contactRequest }) => {
   const [showForm, setShowForm] = useState(false)
+
+  const formRef = useRef(null)
+  const handledRequest = useRef(0)
+
+  useEffect(() => {
+    if (!contactRequest || handledRequest.current === contactRequest) return
+    if (!showForm) {
+      setShowForm(true)
+      return
+    }
+    handledRequest.current = contactRequest
+    formRef.current.querySelector("input").focus({ preventScroll: true })
+    formRef.current.scrollIntoView({
+      block: "start",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    })
+  }, [contactRequest, showForm])
 
   const contactInfo = [
     {
@@ -166,10 +183,10 @@ const Contact = () => {
 
               {/* Responsive Form */}
               {showForm && (
-                <form
+                <form ref={formRef} id="message-form"
                   action="https://formspree.io/f/xovldvqk"
                   method="POST"
-                  className="mt-6 sm:mt-8 grid gap-3 sm:gap-4 text-left max-w-2xl mx-auto"
+                  className="scroll-mt-28 mt-6 sm:mt-8 grid gap-3 sm:gap-4 text-left max-w-2xl mx-auto"
                 >
                   <input
                     type="text"

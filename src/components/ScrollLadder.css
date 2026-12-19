@@ -1,0 +1,44 @@
+.scroll-ladder {
+  opacity: 0.1;
+  transition: opacity 200ms ease;
+}
+
+.scroll-ladder:is(:hover, :active, :has(:focus-visible)) {
+  opacity: 1;
+}
+
+@media (pointer: fine) and (min-width: 768px) and (min-height: 460px) {
+  main .scroll-ladder {
+    display: flex;
+  }
+
+  /* Reserve a gutter where the ladder would overlap section controls. */
+  main:has(.scroll-ladder) {
+    padding-right: clamp(0px, calc(1296px - 100vw), 48px);
+  }
+}
+
+.scroll-ladder input {
+  --handle: linear-gradient(#fff7cf, #fbbf24 52%, #bd6717);
+  --glow: 0 0 0 2px #58371e, 0 0 14px #fbbf2480;
+}
+
+.scroll-ladder input::-webkit-slider-thumb {
+  appearance: none;
+  width: 40px;
+  height: 14px;
+  border: 2px solid #ffecbd;
+  border-radius: 8px;
+  background: var(--handle);
+  box-shadow: var(--glow);
+}
+
+.scroll-ladder input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 40px;
+  height: 14px;
+  border: 2px solid #ffecbd;
+  border-radius: 8px;
+  background: var(--handle);
+  box-shadow: var(--glow);
+}

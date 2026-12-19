@@ -1,196 +1,245 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "./ui/Card";
-import { Button } from "./ui/Button";
-import { ExternalLink, Github, Star, Zap } from "lucide-react";
-import ScrollReveal from "./ScrollReveal";
-import DocumentViewer from "./DocumentViewer";
+import { Activity, ArrowLeft, ArrowRight, ArrowUpRight, Github, Sprout, Stethoscope } from "lucide-react"
+import { useLayoutEffect, useRef, useState } from "react"
+import { motion, useReducedMotion } from "framer-motion"
+import DocumentViewer from "./DocumentViewer"
 
-const Projects = () => {
-  const projects = [
-    {
-      title: "CKD Prediction using ML",
-      description:
-        "Developed and deployed a web application using full-stack technologies to predict CKD risk and diagnose cases. Facilitated CSV upload, selection among 4 medical datasets, and download of predicted results.",
-      tech: [
-        "Flask",
-        "XGBoost",
-        "scikit-learn",
-        "React",
-        "Vite",
-        "Tailwind CSS",
-      ],
-      image:
-        "https://github.com/arpandutta05/CKD_Prediction/blob/main/frontend/src/assets/ckd_illustration.png?raw=true",
-      liveDemo: "https://ckdprediction.vercel.app/",
-      github: "https://github.com/arpandutta05/CKD_Prediction",
-      color: "from-blue-500 to-cyan-500",
-      featured: true,
-    },
-    {
-      title: "DocScribd - Doctor Appointment Booking",
-      description:
-        "Created DocScribd, a MERN stack web app for live doctor appointment booking with role-based access for clinics and patients. Implemented JWT-based authentication and authorization mechanism.",
-      tech: ["MongoDB", "Express.js", "React", "Node.js", "JWT"],
-      image:
-        "https://docscribd.vercel.app/static/media/brand_logo.f58c356d3724b91d5018.png",
-      liveDemo: "https://docscribd.vercel.app/",
-      github: "https://github.com/arpandutta05/DocScribd",
-      color: "from-green-500 to-emerald-500",
-      featured: true,
-    },
-    {
-      
-      title: "PlantTribe - Smart Gardening Platform",
-      description:
-        "Built PlantTribe, a MERN stack web platform that connects gardeners, farmers, and dealers. Features image-based plant disease detection, compost tracking, and voice-assisted guidance.",
-      tech: ["MERN Stack", "Razorpay", "ML", "Voice Recognition"],
-      image:
-        "img/PlantTribe.png",
-      liveDemo: "https://planttribe.onrender.com/",
-      github: "https://github.com/arpandutta05/PlantTribe",
-      color: "from-purple-500 to-pink-500",
-      featured: true,
-    },
-  ];
+const projects = [
+  {
+    title: "CKD Prediction using ML",
+    description:
+      "Developed and deployed a web application using full-stack technologies to predict CKD risk and diagnose cases. Facilitated CSV upload, selection among 4 medical datasets, and download of predicted results.",
+    tech: [
+      "Flask",
+      "XGBoost",
+      "scikit-learn",
+      "React",
+      "Vite",
+      "Tailwind CSS",
+    ],
+    image:
+      "https://github.com/arpandutta05/CKD_Prediction/blob/main/frontend/src/assets/ckd_illustration.png?raw=true",
+    liveDemo: "https://ckdprediction.vercel.app/",
+    github: "https://github.com/arpandutta05/CKD_Prediction",
+    shortTitle: "CKD Prediction", label: "Machine learning", icon: Activity, accent: "#67e8f9",
+  },
+  {
+    title: "DocScribd - Doctor Appointment Booking",
+    description:
+      "Created DocScribd, a MERN stack web app for live doctor appointment booking with role-based access for clinics and patients. Implemented JWT-based authentication and authorization mechanism.",
+    tech: ["MongoDB", "Express.js", "React", "Node.js", "JWT"],
+    image:
+      "https://docscribd.vercel.app/static/media/brand_logo.f58c356d3724b91d5018.png",
+    liveDemo: "https://docscribd.vercel.app/",
+    github: "https://github.com/arpandutta05/DocScribd",
+    shortTitle: "DocScribd", label: "Healthcare", icon: Stethoscope, accent: "#c4b5fd",
+  },
+  {
+    title: "PlantTribe - Smart Gardening Platform",
+    description:
+      "Built PlantTribe, a MERN stack web platform that connects gardeners, farmers, and dealers. Features image-based plant disease detection, compost tracking, and voice-assisted guidance.",
+    tech: ["MERN Stack", "Razorpay", "ML", "Voice Recognition"],
+    image:
+      "img/PlantTribe.png",
+    liveDemo: "https://planttribe.onrender.com/",
+    github: "https://github.com/arpandutta05/PlantTribe",
+    shortTitle: "PlantTribe", label: "Gardening", icon: Sprout, accent: "#86efac", screenshot: true,
+  },
+  {
+    title: "DocScribd - Doctor Appointment Booking",
+    description:
+      "Created DocScribd, a MERN stack web app for live doctor appointment booking with role-based access for clinics and patients. Implemented JWT-based authentication and authorization mechanism.",
+    tech: ["MongoDB", "Express.js", "React", "Node.js", "JWT"],
+    image:
+      "https://docscribd.vercel.app/static/media/brand_logo.f58c356d3724b91d5018.png",
+    liveDemo: "https://docscribd.vercel.app/",
+    github: "https://github.com/arpandutta05/DocScribd",
+    shortTitle: "DocScribd", label: "Healthcare", icon: Stethoscope, accent: "#c4b5fd",
+  },
+];
+
+// Repeat odd-length lists twice so the branches keep alternating at the seam.
+const cycle = projects.length % 2 ? [...projects, ...projects] : projects
+const branches = Array(5).fill(cycle).flat()
+const origin = cycle.length * 2
+
+function ProjectBranches({ index, onSelect }) {
+  const rail = useRef(null)
+  const drag = useRef(null)
+  const reduceMotion = useReducedMotion()
+
+  useLayoutEffect(() => {
+    const viewport = rail.current
+    const first = viewport.firstElementChild.children[origin]
+    viewport.scrollLeft = first.offsetLeft + (first.offsetWidth - viewport.clientWidth) / 2
+  }, [])
+
+  function wrapScroll(event) {
+    const viewport = event.currentTarget
+    const width = viewport.scrollWidth / 5
+    const center = viewport.scrollLeft + viewport.clientWidth / 2
+    if (center >= width * 1.5 && center <= width * 3.5) return
+    const shift = (2 - Math.floor(center / width)) * width
+    viewport.scrollLeft += shift
+    if (drag.current) drag.current.left += shift
+  }
+
+  function select(position) {
+    const viewport = rail.current
+    const branch = viewport.firstElementChild.children[position]
+    viewport.scrollTo({
+      left: branch.offsetLeft + (branch.offsetWidth - viewport.clientWidth) / 2,
+      behavior: reduceMotion ? "instant" : "smooth",
+    })
+    onSelect(position % projects.length)
+  }
+
+  function move(step) {
+    const viewport = rail.current
+    const width = viewport.firstElementChild.firstElementChild.offsetWidth
+    const center = (viewport.scrollLeft + viewport.clientWidth / 2) / width - 0.5
+    const nearest = index + Math.round((center - index) / projects.length) * projects.length
+    select(nearest + step)
+  }
+
+  function startDrag(event) {
+    drag.current = null
+    if (event.pointerType !== "mouse" || event.button !== 0) return
+    drag.current = { x: event.clientX, left: event.currentTarget.scrollLeft, moved: false }
+  }
+
+  function moveDrag(event) {
+    const start = drag.current
+    if (!start || event.buttons !== 1) return
+    const distance = event.clientX - start.x
+    if (!start.moved && Math.abs(distance) < 5) return
+    start.moved = true
+    event.currentTarget.setPointerCapture(event.pointerId)
+    event.currentTarget.scrollLeft = start.left - distance
+  }
 
   return (
-    <section
-      id="projects"
-      className="py-16 px-4 relative"
-    >
-      <div className="max-w-7xl mx-auto relative z-10">
-        <ScrollReveal animation="fade-up">
-          <div className="text-center mb-12 sm:mb-16">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-slate-200 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-              Featured Projects
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto rounded-full"></div>
-            <p className="text-lg sm:text-xl text-gray-300 mt-6 max-w-2xl mx-auto">
-              Innovative solutions combining cutting-edge technology with
-              real-world applications
-            </p>
-          </div>
-        </ScrollReveal>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
-          {projects.map((project, index) => (
-            <ScrollReveal key={index} animation="zoom-in" delay={index * 200}>
-              <Card className="group relative overflow-hidden hover:shadow-2xl transition-all duration-700 border-0 bg-transparent hover:scale-105">
-                {project.featured && (
-                  <div className="absolute top-4 right-4 z-20">
-                    <div
-                      className={`flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r ${project.color} text-white text-xs font-bold shadow-lg`}
-                    >
-                      <Star className="w-3 h-3" />
-                      Featured
-                    </div>
-                  </div>
-                )}
-
-                <div className="relative aspect-video overflow-hidden">
-                  <img
-                    src={project.image || "/placeholder.svg"}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-20 group-hover:opacity-30 transition-opacity duration-300`}
-                  ></div>
+    <div className="mt-3">
+      <div className="relative [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+        <div ref={rail} onScroll={wrapScroll} role="group" aria-label="Choose a project"
+          onPointerDown={startDrag} onPointerMove={moveDrag}
+          onPointerUp={() => { drag.current = null }}
+          onPointerCancel={() => { drag.current = null }}
+          className="relative cursor-grab select-none overflow-x-auto overscroll-x-contain active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex w-max">
+            {branches.map((item, position) => {
+              const i = position % projects.length
+              const copy = position < origin || position >= origin + projects.length
+              const active = index === i
+              return (
+                <div key={position} className="relative h-[204px] w-[240px] shrink-0" style={{ color: item.accent }}>
+                  <svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 240 240" className="pointer-events-none absolute inset-0 h-full w-full"
+                    fill="none" strokeLinecap="round">
+                    <g transform={position % 2 ? "translate(0 240) scale(1 -1)" : undefined}>
+                      <path d="M0 120 C55 120 65 132 120 132 S185 120 240 120" stroke="#475569" strokeWidth="6" />
+                      <path d="M0 120 C55 120 65 132 120 132 S185 120 240 120" stroke="#cbd5e1" strokeDasharray="2 5" strokeWidth="3" />
+                      <g opacity={active ? 1 : 0.55}>
+                        <path d="M88 131 Q118 122 120 80 M112 108 Q124 99 138 99" stroke="currentColor" strokeWidth="3" />
+                        <path d="M129 100 Q134 84 153 91 Q146 106 129 100 M115 106 Q96 105 95 90 Q111 89 115 106" fill="currentColor" />
+                        <circle cx="88" cy="131" r="7" fill="#0f172a" stroke="currentColor" strokeWidth="3" />
+                        {active && <circle cx="88" cy="131" r="3" fill="currentColor" />}
+                      </g>
+                    </g>
+                  </svg>
+                  <button type="button" aria-pressed={active} aria-controls="project-details"
+                    tabIndex={copy ? -1 : 0} aria-hidden={copy || undefined}
+                    onClick={() => select(position)}
+                    style={active ? { borderColor: item.accent, boxShadow: "0 0 28px " + item.accent + "28" } : undefined}
+                    className={`absolute left-3 flex h-12 w-[216px] items-center justify-center gap-2 rounded-full border border-white/15 bg-slate-900/75 px-4 text-sm font-semibold shadow-lg backdrop-blur-md transition-colors duration-200 hover:border-current hover:bg-slate-700/90 focus-visible:bg-slate-700/90 focus-visible:border-current focus-visible:outline-white aria-pressed:bg-slate-700/90 active:cursor-grabbing ${position % 2 ? "bottom-5" : "top-5"}`}>
+                    <item.icon className="shrink-0" size={18} aria-hidden="true" />
+                    <span className="truncate text-white">{item.shortTitle}</span>
+                  </button>
                 </div>
-
-                <CardHeader className="pb-3 sm:pb-4">
-                  <CardTitle className="text-lg sm:text-xl font-bold text-white group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-purple-400 group-hover:bg-clip-text transition-all duration-300">
-                    {project.title}
-                  </CardTitle>
-                  <CardDescription className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                    {project.description}
-                  </CardDescription>
-                </CardHeader>
-
-                <CardContent className="pt-0">
-                  {/* Tech badges */}
-                  <div className="flex flex-wrap gap-2 mb-4 sm:mb-6">
-                    {project.tech.map((tech, techIndex) => (
-                      <span
-                        key={techIndex}
-                        className={`px-2 sm:px-3 py-1 text-xs font-medium rounded-full text-white shadow-sm bg-gradient-to-r ${project.color} transform hover:scale-105 transition-transform duration-200`}
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  {/* Buttons under description */}
-                  <div className="flex gap-2 sm:gap-3 mb-4">
-                    <a
-                      href={project.liveDemo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1"
-                    >
-                      <Button
-                        size="sm"
-                        className={`w-full bg-gradient-to-r ${project.color} hover:shadow-lg transform hover:scale-105 transition-all duration-300 text-white text-xs sm:text-sm`}
-                      >
-                        <Zap className="w-3 h-3 sm:w-4 sm:h-4 mr-1" />
-                        Explore
-                      </Button>
-                    </a>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1"
-                    >
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="w-full bg-white/90 border-white text-gray-900 hover:bg-white shadow-lg text-xs sm:text-sm transform hover:scale-105 transition-all duration-300"
-                      >
-                        <Github className="w-3 h-3 sm:w-4 sm:h-4 mr-1" />
-                        Code
-                      </Button>
-                    </a>
-                  </div>
-                  
-                  <DocumentViewer
-                    documents={project.documents}
-                    title={project.title}
-                  />
-                </CardContent>
-
-                <div
-                  className={`absolute inset-0 rounded-lg bg-gradient-to-r ${project.color} opacity-0 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none`}
-                ></div>
-              </Card>
-            </ScrollReveal>
-          ))}
-        </div>
-
-        <ScrollReveal animation="fade-up" delay={600}>
-          <div className="text-center mt-12 sm:mt-16">
-            <a
-              href="https://github.com/arpandutta05?tab=repositories"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Button
-                size="lg"
-                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
-              >
-                <Github className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
-                View All Projects on GitHub
-              </Button>
-            </a>
+              )
+            })}
           </div>
-        </ScrollReveal>
+        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 backdrop-blur-[5px] [mask-image:linear-gradient(to_right,black,transparent_10%,transparent_90%,black)]" />
+      </div>
+      <div className="mx-auto mt-2 flex w-fit items-center gap-4 rounded-full border border-white/10 bg-[#141212]/90 p-1 text-white/70 shadow-lg backdrop-blur-md">
+        <button type="button" aria-label="Previous project" onClick={() => move(-1)}
+          className="rounded-full p-3 transition-colors hover:bg-white/10 hover:text-white"><ArrowLeft size={18} /></button>
+        <span className="font-mono text-sm">{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>
+        <button type="button" aria-label="Next project" onClick={() => move(1)}
+          className="rounded-full p-3 transition-colors hover:bg-white/10 hover:text-white"><ArrowRight size={18} /></button>
+      </div>
+    </div>
+  )
+}
+
+export default function Projects() {
+  const [index, setIndex] = useState(0)
+  const project = projects[index]
+  const reduceMotion = useReducedMotion()
+
+  return (
+    <section id="projects" aria-labelledby="projects-title" className="relative z-10 px-4 py-16 sm:py-20">
+      <div className="mx-auto max-w-6xl">
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <h2 id="projects-title" className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Featured <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Projects</span>
+          </h2>
+          <a href="https://github.com/arpandutta05?tab=repositories" target="_blank" rel="noopener noreferrer"
+            className="flex items-center gap-2 rounded-full border border-white/25 bg-[#141212]/80 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-black">
+            <Github size={17} /> All repositories <ArrowUpRight size={15} />
+          </a>
+        </header>
+
+        <ProjectBranches index={index} onSelect={setIndex} />
+
+        <div id="project-details" aria-live="polite">
+          <motion.article key={index} initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}
+            className="mt-7 grid items-center gap-7 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
+            <a href={project.liveDemo} target="_blank" rel="noopener noreferrer"
+              aria-label={`Open ${project.shortTitle} demo`}
+              className="group relative isolate grid min-h-60 place-items-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950 px-4 py-10 sm:min-h-96 sm:px-9">
+              <div className="absolute inset-0 -z-10" style={{
+                backgroundImage: `radial-gradient(ellipse at 25% 85%, ${project.accent}55, transparent 75%), radial-gradient(#ffffff26 1px, transparent 1px)`,
+                backgroundSize: "100% 100%, 18px 18px",
+              }} />
+              <div className="w-full -rotate-2 overflow-hidden rounded-xl border border-white/20 bg-slate-900 shadow-2xl motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:rotate-0">
+                <div className="flex items-center gap-1.5 px-3 py-2.5">
+                  <span className="h-2 w-2 rounded-full bg-rose-400" />
+                  <span className="h-2 w-2 rounded-full bg-amber-300" />
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  <span className="mx-auto font-mono text-[10px] text-slate-300 sm:text-xs">{new URL(project.liveDemo).hostname}</span>
+                  <ArrowUpRight size={15} color={project.accent} />
+                </div>
+                <img src={project.image} alt={project.shortTitle}
+                  className={project.screenshot ? "block w-full" : "aspect-[2/1] w-full bg-white object-contain p-5"} />
+              </div>
+            </a>
+
+            <div className="lg:py-6">
+              <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest" style={{ color: project.accent }}>
+                {String(index + 1).padStart(2, "0")} <span className="h-px w-10 bg-current" /> {project.label}
+              </p>
+              <h3 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">{project.title}</h3>
+              <p className="mt-4 leading-7 text-slate-300">{project.description}</p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {project.tech.map(tech => (
+                  <li key={tech} className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-xs text-slate-200">{tech}</li>
+                ))}
+              </ul>
+              <div className="mt-7 flex flex-wrap items-center gap-3 text-sm font-semibold">
+                <a href={project.liveDemo} target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-full bg-white px-5 py-3 text-black transition-colors hover:bg-neutral-200">
+                  Live demo <ArrowUpRight size={17} />
+                </a>
+                <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border border-white/25 bg-[#141212]/80 px-5 py-3 text-white transition-colors hover:bg-white/15">
+                  <Github size={17} /> View code
+                </a>
+              </div>
+              <DocumentViewer documents={project.documents} title={project.title} />
+            </div>
+          </motion.article>
+        </div>
       </div>
     </section>
-  );
-};
-
-export default Projects;
+  )
+}

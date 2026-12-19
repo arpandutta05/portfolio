@@ -11,12 +11,15 @@ import Projects from "./components/Projects"
 import Quotes from "./components/Quotes"
 import Contact from "./components/Contact"
 import Navigation from "./components/Navigation"
+import ScrollLadder from "./components/ScrollLadder"
+import Monogram from "./components/Monogram"
 import MouseTrail from "./components/MouseTrail"
 import LoadingScreen from "./components/LoadingScreen"
 import Hackathons from "./components/Hackathons"
 import AnimatedBackground from "./components/AnimatedBackground"
 
 function App() {
+  const [contactRequest, setContactRequest] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
 
   const handleLoadingComplete = () => {
@@ -29,7 +32,9 @@ function App() {
       <main className="min-h-screen relative transition-opacity duration-500">
         <AnimatedBackground />
         <MouseTrail />
-        <Navigation />
+        <Navigation onContact={() => setContactRequest(n => n + 1)} />
+        {!isLoading && <ScrollLadder />}
+        {!isLoading && <Monogram />}
         {!isLoading && <Hero />}
         <About />
         <Education />
@@ -40,7 +45,7 @@ function App() {
         <Certificates /> 
         <Quotes />
         <section id="SECTION_ID" className="bg-black/55 backdrop-blur-lg rounded-3xl shadow-6xl p-6 border border-blue/90">
-          <Contact />
+          <Contact contactRequest={contactRequest} />
         </section>
       </main>
     </>

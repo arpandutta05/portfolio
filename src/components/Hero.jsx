@@ -75,7 +75,7 @@ const Hero = () => {
   }, [currentRoleIndex])
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center px-2 sm:px-4 py-10 sm:py-20 relative overflow-hidden">
+    <section id="home" className="min-h-screen flex items-center justify-center px-2 sm:px-4 pt-24 pb-10 sm:pb-20 lg:pt-20 relative overflow-hidden">
       {/* Floating background dots */}
       <div className="absolute inset-0 pointer-events-none">
         {[...Array(30)].map((_, i) => (
