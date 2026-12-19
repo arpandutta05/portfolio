@@ -9,13 +9,12 @@ function placeBadge(element, x, y) {
 
 function Artwork() {
   return (
-    <span aria-hidden="true" className="grid h-full w-full place-items-center rounded-full bg-[radial-gradient(circle_at_30%_15%,#393054,#101428_70%)] ring-1 ring-inset ring-white/20">
-      <svg viewBox="0 0 48 48" className="h-11 w-11 sm:h-12 sm:w-12" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M5 35 17 12l10 23M10 27h13" stroke="#fde6bd" strokeWidth="2.8" />
-        <path d="M24 13h6a11 11 0 0 1 0 22h-6M27 13v22" stroke="#a5f3fc" strokeWidth="2.8" />
-        <path d="m36 4 1.2 3.8L41 9l-3.8 1.2L36 14l-1.2-3.8L31 9l3.8-1.2Z" fill="#f5d0fe" />
-      </svg>
-    </span>
+    <img
+      src="/img/AD_logo.png"
+      alt=""
+      draggable={false}
+      className="pointer-events-none block h-full w-full rounded-full bg-white object-contain"
+    />
   )
 }
 
