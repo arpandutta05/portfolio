@@ -154,8 +154,22 @@ const Contact = ({ contactRequest }) => {
 
         {/* Call-to-action Card */}
         <ScrollReveal animation="zoom-in" delay={700}>
-          <div className="text-center">
-            <div className="bg-white/10 backdrop-blur-lg rounded-xl sm:rounded-2xl md:rounded-3xl p-5 sm:p-8 md:p-12 border border-white/20 hover:scale-[1.02] transition-all duration-500">
+          <div className="grid items-center gap-8 rounded-3xl border border-white/20 bg-white/10 px-4 py-8 backdrop-blur-lg sm:p-8 lg:grid-cols-[2fr_3fr] lg:gap-12 lg:p-10">
+            <div className="relative isolate mx-auto w-full max-w-[17rem] lg:max-w-sm">
+              <div aria-hidden="true" className="absolute inset-3 -z-10 rounded-full bg-gradient-to-br from-amber-400/40 to-purple-500/40 blur-2xl" />
+              <div className="rotate-2 rounded-2xl border border-white/25 bg-gradient-to-br from-amber-200/60 via-pink-300/25 to-purple-400/50 p-1.5 shadow-xl motion-safe:transition-transform motion-safe:duration-500 motion-safe:hover:rotate-0">
+                <img
+                  src="/img/AD_Coder.jpeg"
+                  alt="Illustration of Arpan coding at his desk with a sleeping cat beside his laptop"
+                  width="1254"
+                  height="1254"
+                  loading="lazy"
+                  className="block aspect-square w-full rounded-xl"
+                />
+                <span aria-hidden="true" className="absolute -top-2 left-1/2 h-5 w-20 -translate-x-1/2 -rotate-6 bg-amber-100/70 shadow-sm backdrop-blur-sm" />
+              </div>
+            </div>
+            <div className="min-w-0 text-center lg:text-left">
               <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3 sm:mb-4 md:mb-6">
                 Ready to Start Something Amazing?!
               </h3>
@@ -163,7 +177,7 @@ const Contact = ({ contactRequest }) => {
                 Whether you have a project in mind, want to collaborate, or just want to say hello, I'm always excited
                 to connect with fellow developers and innovators.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+              <div className="flex flex-col flex-wrap justify-center gap-3 sm:flex-row sm:gap-4 lg:justify-start">
                 <Button
                   size="lg"
                   onClick={() => setShowForm(!showForm)}
