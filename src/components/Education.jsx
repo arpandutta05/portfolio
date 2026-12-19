@@ -10,7 +10,7 @@ const Education = () => {
       specialization: "Computer Science & Engineering",
       institution: "JIS College of Engineering, Kalyani",
       year: "2022-2026",
-      status: "Pursuing",
+      status: "Completed",
       image: "https://images.shiksha.com/mediadata/images/1622622785phpNI1ygk.jpeg",
       color: "from-blue-500 to-purple-500",
     },
@@ -92,10 +92,12 @@ const Education = () => {
                       </div>
 
                       {/* Year Badge */}
-                      <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-3 sm:px-4 py-2 rounded-lg border border-white/20 mt-2 sm:mt-0 sm:ml-4 flex-shrink-0">
-                        <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-purple-400" />
-                        <span className="text-sm sm:text-base font-medium text-gray-300">
-                          {edu.year}
+                      <div className="inline-flex self-start items-center overflow-hidden rounded-lg border border-amber-300/40 bg-amber-950/60 shadow-lg shadow-amber-500/10 mt-2 sm:mt-0 sm:ml-4 shrink-0">
+                        <span className="bg-gradient-to-br from-amber-200 to-orange-400 p-2.5">
+                          <Calendar aria-hidden="true" className="w-4 h-4 text-amber-950" />
+                        </span>
+                        <span className="px-3 text-sm font-semibold tabular-nums tracking-wide text-amber-200 whitespace-nowrap">
+                          {edu.year.replace(/\s*-\s*/, " – ")}
                         </span>
                       </div>
                     </div>
@@ -113,7 +115,9 @@ const Education = () => {
                       <div className="flex-1"></div>
                       <div
                         className={`px-4 sm:px-6 py-2 sm:py-3 rounded-full text-sm sm:text-base font-bold shadow-lg ${
-                          edu.status === "Pursuing"
+                          edu.status === "Completed"
+                            ? "bg-green-700 text-white shadow-green-500/30"
+                            : edu.status === "Pursuing"
                             ? "bg-gradient-to-r from-green-400 to-blue-500 text-white shadow-green-500/30"
                             : "bg-gradient-to-r from-gray-500 to-slate-600 text-white shadow-gray-500/30"
                         } backdrop-blur-sm`}

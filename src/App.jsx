@@ -30,7 +30,7 @@ function App() {
         <AnimatedBackground />
         <MouseTrail />
         <Navigation />
-        <Hero />
+        {!isLoading && <Hero />}
         <About />
         <Education />
         <Skills />

@@ -1,130 +1,93 @@
-import { Code, Brain, Cpu, Coffee } from "lucide-react"
+﻿import { Brain, Code, Cpu } from "lucide-react"
 import { DotLottieReact } from "@lottiefiles/dotlottie-react"
 import ScrollReveal from "./ScrollReveal"
 
-const About = () => {
-  const features = [
-    {
-      icon: Code,
-      title: "Web Development",
-      description: "Full-stack applications with MERN stack",
-      color: "from-blue-500 to-cyan-500",
-      bgColor: "from-blue-500/10 to-cyan-500/10",
-    },
-    {
-      icon: Brain,
-      title: "AI & ML",
-      description: "Healthcare applications and predictive models",
-      color: "from-purple-500 to-pink-500",
-      bgColor: "from-purple-500/10 to-pink-500/10",
-    },
-    {
-      icon: Cpu,
-      title: "IoT Projects",
-      description: "NodeMCU and ESP32-CAM systems",
-      color: "from-green-500 to-emerald-500",
-      bgColor: "from-green-500/10 to-emerald-500/10",
-    },
-  ]
+const features = [
+  {
+    icon: Code,
+    title: "Web Development",
+    description: "Full-stack applications with MERN and Java",
+    accent: "bg-cyan-400/10 text-cyan-300 ring-cyan-400/20",
+  },
+  {
+    icon: Brain,
+    title: "AI & ML",
+    description: "Healthcare applications and predictive models",
+    accent: "bg-purple-400/10 text-purple-300 ring-purple-400/20",
+  },
+  {
+    icon: Cpu,
+    title: "IoT Projects",
+    description: "Connected devices using NodeMCU and ESP32-CAM",
+    accent: "bg-emerald-400/10 text-emerald-300 ring-emerald-400/20",
+  },
+]
 
+export default function About() {
   return (
-    <section id="about" className="py-16 sm:py-20 px-4 relative overflow-hidden">
-      <div className="max-w-6xl mx-auto relative z-10">
-        <ScrollReveal animation="fade-up">
-          <div className="mb-12 sm:mb-16">
-            <ScrollReveal animation="fade-up">
-          <div className="text-center mb-12 sm:mb-16">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+    <section id="about" aria-labelledby="about-title" className="relative px-4 py-16 sm:py-20">
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <ScrollReveal>
+          <header className="mb-8 text-center sm:mb-12">
+            <h2 id="about-title" className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl lg:text-5xl">
               About Me
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-pink-400 mx-auto rounded-full"></div>
-          </div>
-        </ScrollReveal>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 place-items-center sm:gap-10 lg:gap-0">
-              {/* Left: animated illustration — centered; keep right padding on mobile */}
-              <div className="flex items-center justify-center w-full">
-                <div className="order-1 md:order-2 relative w-full px-20 pr-10 sm:pr-12 md:pr-0 md:mr-0">
-                  <div className="relative z-10 rounded-lg overflow-hidden mx-auto w-64 sm:w-80 md:w-full md:max-w-[900px]">
-                    <DotLottieReact
-                      // src="img/MyImage_2.jpg"
-                      src="https://lottie.host/1ea00622-161d-4102-ac33-a449424558de/GgJOf7y2Ka.lottie"
-                      loop
-                      autoplay
-                      className="w-full h-auto transform md:scale-130 md:origin-center"
-                      style={{
-                        maxHeight: "800px",
-                        display: "block",
-                        background: "transparent",
-                      }}
-                      background="transparent"
-                    />
-                  </div>
+            <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-gradient-to-r from-blue-400 to-pink-400" />
+          </header>
 
-                  <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-br transparent transform translate-x-4 translate-y-4 rounded-lg -z-10 animation"></div>
-                </div>
+          <div className="grid overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 shadow-xl backdrop-blur-md md:grid-cols-[2fr_3fr]">
+            <div aria-hidden="true" className="relative grid place-items-center overflow-hidden bg-gradient-to-br from-indigo-500/15 via-purple-500/10 to-cyan-500/10">
+              <div className="absolute h-2/3 w-2/3 rounded-full bg-indigo-500/20 blur-3xl" />
+              <div className="relative aspect-square w-full max-w-[15rem] sm:max-w-xs md:max-w-md">
+                <DotLottieReact
+                  src="https://lottie.host/1ea00622-161d-4102-ac33-a449424558de/GgJOf7y2Ka.lottie"
+                  loop
+                  autoplay
+                  className="h-full w-full"
+                />
               </div>
+            </div>
 
-              {/* Right: text */}
-              <div>
-                <div className="flex items-center justify-center md:justify-start mb-6 md:mb-0">
-                <div className="bg-white/5 backdrop-blur-lg rounded-3xl shadow-2xl p-6 sm:p-8 lg:p-8 border border-white/10 transition-all duration-700 hover:scale-[1.08]">
-                  <p className="text-lg sm:text-xl text-gray-300 leading-relaxed mb-6">
-                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 text-center md:text-left bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
-              Who am I ?!
-            </h2>
-                    I am a passionate and driven individual with a strong interest in technology, software development,
-                    and AI applications in healthcare. I have hands-on experience with IoT projects, including NodeMCU and
-                    ESP32-CAM-based systems. I have also developed full-stack web applications using the MERN stack.
-                  </p>
-
-                  <p className="text-gray-300 leading-relaxed mb-4 justify-between right-4">
-                    I specialize in developing scalable applications using Spring Boot, Hibernate, and other Java frameworks.
-                    I'm also proficient in frontend technologies like HTML, CSS, JavaScript, and have experience with IoT projects.
-                  </p>
-
-                  <div className="flex justify-end">
-                    <div className="inline-flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-amber-500/20 to-orange-500/20 rounded-full border border-amber-400/30">
-                      {/* <Coffee className="w-5 h-5 text-amber-400" /> */}
-                      <span className="text-amber-300 font-semibold text-sm"> ~ Mr. Dutta</span>
-                    </div>
-                  </div>
-                  </div>
-                </div>
+            <div className="self-center p-6 sm:p-8 lg:p-12">
+              <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
+                I’m <span className="bg-gradient-to-r from-purple-300 via-pink-300 to-cyan-300 bg-clip-text text-transparent">Arpan Dutta</span>
+              </h3>
+              <div className="mt-5 space-y-4 leading-7 text-slate-300 lg:text-lg lg:leading-8">
+                <p>
+                  I build full-stack web applications with the MERN stack and Java.
+                  I use Spring Boot and Hibernate for backend services and HTML, CSS,
+                  and JavaScript for the interfaces people interact with.
+                </p>
+                <p>
+                  I also build connected devices with NodeMCU and ESP32-CAM.
+                  I’m especially interested in how predictive models can help people
+                  working in healthcare.
+                </p>
+              </div>
+              <div className="mt-6 flex items-center gap-4">
+                <span className="h-px flex-1 bg-gradient-to-r from-transparent to-amber-300/40" />
+                <span className="font-serif text-xl italic text-amber-200">~ Mr. Dutta</span>
               </div>
             </div>
           </div>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {features.map((feature, index) => {
-            const IconComponent = feature.icon
-            return (
-              <ScrollReveal key={index} animation="slide-up" delay={index * 200}>
-                <div className="group relative overflow-hidden rounded-2xl p-6 sm:p-8 hover:scale-105 transition-all duration-500">
-                  <div className={`absolute inset-0 bg-gradient-to-br ${feature.bgColor} opacity-80`}></div>
-                  <div className="absolute inset-0 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl"></div>
-
-                  <div className="relative z-10 text-center">
-                    <div
-                      className={`w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-4 sm:mb-6 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-lg`}
-                    >
-                      <IconComponent className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-white mb-3">{feature.title}</h3>
-                    <p className="text-gray-300 text-sm sm:text-base">{feature.description}</p>
-                  </div>
-
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300 rounded-2xl`}
-                  ></div>
+        <div className="mt-5 grid gap-4 md:grid-cols-3 lg:gap-5">
+          {features.map(({ icon: Icon, title, description, accent }, index) => (
+            <ScrollReveal key={title} delay={index * 100}>
+              <div className="flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-slate-900/80 p-5 transition-colors hover:border-white/25 md:flex-col lg:flex-row lg:p-6">
+                <div className={`shrink-0 rounded-xl p-3 ring-1 ring-inset ${accent}`}>
+                  <Icon aria-hidden="true" className="h-6 w-6" />
                 </div>
-              </ScrollReveal>
-            )
-          })}
+                <div>
+                  <h3 className="text-lg font-semibold text-white">{title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-300">{description}</p>
+                </div>
+              </div>
+            </ScrollReveal>
+          ))}
         </div>
       </div>
     </section>
   )
 }
-
-export default About

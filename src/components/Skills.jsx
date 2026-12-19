@@ -1,140 +1,121 @@
-import { Badge } from "./ui/Badge"
 import { Code, Database, Wrench, Layers } from "lucide-react"
+import { FaJava } from "react-icons/fa"
+import { VscVscode } from "react-icons/vsc"
+import {
+  SiC, SiCplusplus, SiJavascript, SiHtml5, SiCss3, SiReact, SiNodedotjs,
+  SiMongodb, SiMysql, SiSupabase, SiGooglecolab, SiGit, SiGithub, SiVercel,
+} from "react-icons/si"
 import ScrollReveal from "./ScrollReveal"
+import { motion, useReducedMotion } from "framer-motion"
 
-const Skills = () => {
-  const skillCategories = [
-    {
-      title: "Programming Languages",
-      skills: ["C", "C++", "Java", "JavaScript", "HTML", "CSS"],
-      icon: Code,
-      color: "from-blue-500 to-cyan-500",
-      bgColor: "from-blue-500/10 to-cyan-500/10",
-      badgeColors: ["bg-blue-500", "bg-cyan-500", "bg-indigo-500", "bg-purple-500", "bg-pink-500", "bg-red-500"],
-    },
-    {
-      title: "Frameworks & Libraries",
-      skills: ["React", "Node.js"],
-      icon: Layers,
-      color: "from-green-500 to-emerald-500",
-      bgColor: "from-green-500/10 to-emerald-500/10",
-      badgeColors: ["bg-green-500", "bg-emerald-500", "bg-teal-500", "bg-cyan-600", "bg-blue-600", "bg-indigo-500"],
-    },
-    {
-      title: "Databases & Storage",
-      skills: ["MongoDB", "MySQL", "Supabase"],
-      icon: Database,
-      color: "from-purple-500 to-pink-500",
-      bgColor: "from-purple-500/10 to-pink-500/10",
-      badgeColors: ["bg-purple-500", "bg-pink-500", "bg-rose-500", "bg-red-500", "bg-orange-500"],
-    },
-    {
-      title: "Tools & Platforms",
-      skills: ["VSCode", "Google Colab", "Git", "GitHub", "Vercel"],
-      icon: Wrench,
-      color: "from-orange-500 to-red-500",
-      bgColor: "from-orange-500/10 to-red-500/10",
-      badgeColors: [
-        "bg-orange-500",
-        "bg-red-500",
-        "bg-yellow-500",
-        "bg-amber-500",
-        "bg-lime-500",
-        "bg-green-600",
-        "bg-teal-600",
-      ],
-    },
-  ]
+const categories = [
+  {
+    title: "Languages",
+    icon: Code,
+    accent: "bg-cyan-400/10 text-cyan-300 ring-cyan-400/20",
+    skills: [
+      ["C", SiC, "text-blue-300"],
+      ["C++", SiCplusplus, "text-blue-400"],
+      ["Java", FaJava, "text-orange-300"],
+      ["JavaScript", SiJavascript, "text-yellow-300"],
+      ["HTML", SiHtml5, "text-orange-400"],
+      ["CSS", SiCss3, "text-sky-400"],
+    ],
+  },
+  {
+    title: "Libraries & Runtimes",
+    icon: Layers,
+    accent: "bg-purple-400/10 text-purple-300 ring-purple-400/20",
+    skills: [
+      ["React", SiReact, "text-cyan-300"],
+      ["Node.js", SiNodedotjs, "text-green-400"],
+    ],
+  },
+  {
+    title: "Databases & Storage",
+    icon: Database,
+    accent: "bg-emerald-400/10 text-emerald-300 ring-emerald-400/20",
+    skills: [
+      ["MongoDB", SiMongodb, "text-green-400"],
+      ["MySQL", SiMysql, "text-sky-300"],
+      ["Supabase", SiSupabase, "text-emerald-400"],
+    ],
+  },
+  {
+    title: "Tools & Platforms",
+    icon: Wrench,
+    accent: "bg-amber-400/10 text-amber-300 ring-amber-400/20",
+    skills: [
+      ["VS Code", VscVscode, "text-sky-400"],
+      ["Google Colab", SiGooglecolab, "text-amber-400"],
+      ["Git", SiGit, "text-orange-400"],
+      ["GitHub", SiGithub, "text-white"],
+      ["Vercel", SiVercel, "text-white"],
+    ],
+  },
+]
 
+export default function Skills() {
+  const reduceMotion = useReducedMotion()
   return (
-    <section
-      id="skills"
-      className="py-16 px-4 relative"
-    >
-      <div className="max-w-7xl mx-auto relative z-10">
-        <ScrollReveal animation="fade-up">
-          <div className="text-center mb-12 sm:mb-16">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-              Skills & Technologies
+    <section id="skills" aria-labelledby="skills-title" className="relative px-4 py-16 sm:py-20">
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <ScrollReveal>
+          <header className="mb-8 text-center sm:mb-12">
+            <h2 id="skills-title" className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-3xl font-bold text-transparent sm:text-4xl lg:text-5xl">
+              Skills &amp; Technologies
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-indigo-400 to-pink-400 mx-auto rounded-full"></div>
-            <p className="text-lg sm:text-xl text-gray-300 mt-6 max-w-2xl mx-auto">
-              A comprehensive toolkit of modern technologies and frameworks
-            </p>
-          </div>
+            <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-gradient-to-r from-blue-400 to-pink-400" />
+          </header>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {skillCategories.map((category, categoryIndex) => {
-            const IconComponent = category.icon
-            return (
-              <ScrollReveal key={categoryIndex} animation="zoom-in" delay={categoryIndex * 200}>
-                <div className="group relative overflow-hidden rounded-3xl transition-all duration-700 hover:scale-105">
-                  <div className={`absolute inset-0 bg-gradient-to-br ${category.bgColor} opacity-80`}></div>
-                  <div className="absolute inset-0 bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl"></div>
-
-                  <div className="relative z-10 p-6 sm:p-8 h-full">
-                    <div className="text-center mb-4 sm:mb-6">
-                      <div
-                        className={`w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4 rounded-2xl bg-gradient-to-br ${category.color} flex items-center justify-center transform group-hover:scale-110 group-hover:rotate-12 transition-all duration-500 shadow-lg`}
-                      >
-                        <IconComponent className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
-                      </div>
-                      <h3 className="text-lg sm:text-xl font-bold text-white mb-2">{category.title}</h3>
-                    </div>
-
-                    <div className="space-y-2 sm:space-y-3">
-                      {category.skills.map((skill, skillIndex) => (
-                        <ScrollReveal
-                          key={skillIndex}
-                          animation="fade-left"
-                          delay={categoryIndex * 200 + skillIndex * 100}
-                        >
-                          <Badge
-                            className={`w-full justify-center py-2 px-3 sm:px-4 text-white font-medium shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 text-xs sm:text-sm ${category.badgeColors[skillIndex % category.badgeColors.length]}`}
-                          >
-                            {skill}
-                          </Badge>
-                        </ScrollReveal>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300 rounded-3xl`}
-                  ></div>
-                  <div className="absolute -top-2 -right-2 w-3 h-3 sm:w-4 sm:h-4 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full animate-bounce opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                </div>
-              </ScrollReveal>
-            )
-          })}
-        </div>
-
-        <ScrollReveal animation="fade-up" delay={800}>
-          <div className="mt-9 sm:mt-12 relative h-24 sm:h-32 overflow-hidden">
-            <div className="absolute inset-0 flex items-center">
-              <div className="flex animate-scroll-left space-x-4 sm:space-x-6">
-                {[...Array(4)].map((_, repeatIndex) => (
-                  <div key={repeatIndex} className="flex space-x-4 sm:space-x-6">
-                    {skillCategories
-                      .flatMap((cat) => cat.skills)
-                      .map((skill, index) => (
-                        <div
-                           key={`${repeatIndex}   ${index}`} // Use space for uniqueness
-                          className="flex-shrink-0 mx-2 sm:mx-12 px-4 sm:px-6 py-4 sm:py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full font-medium shadow-lg text-sm sm:text-base hover:scale-110 transition-transform duration-300"
-                        >
-                          {skill}
-                        </div>
-                      ))}
-                  </div>
+        <div className="divide-y divide-white/10 overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 shadow-xl backdrop-blur-md">
+          {categories.map(({ title, icon: Icon, accent, skills }, index) => (
+            <motion.div
+              key={title}
+              initial={reduceMotion ? false : "hidden"}
+              whileInView="visible"
+              variants={{
+                hidden: { opacity: 0 },
+                visible: {
+                  opacity: 1,
+                  transition: {
+                    duration: 0.2,
+                    delayChildren: categories.slice(0, index).reduce((sum, row) => sum + row.skills.length, 0) * 0.09,
+                    staggerChildren: 0.09,
+                  },
+                },
+              }}
+              viewport={{ once: true, amount: 0.15 }}
+              className="grid items-center gap-4 p-5 transition-colors hover:bg-white/[0.025] sm:p-7 md:grid-cols-[16rem_1fr] lg:gap-8 lg:p-8"
+            >
+              <h3 className="flex items-center gap-3 text-base font-semibold text-white sm:text-lg">
+                <span className={`rounded-xl p-3 ring-1 ring-inset ${accent}`}>
+                  <Icon aria-hidden="true" size={22} />
+                </span>
+                {title}
+              </h3>
+              <ul className="flex flex-wrap gap-2 sm:gap-3">
+                {skills.map(([name, Logo, color]) => (
+                  <motion.li
+                    key={name}
+                    variants={{
+                      hidden: { opacity: 0, y: 8 },
+                      visible: { opacity: 1, y: 0 },
+                    }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                  >
+                    <span className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-sm font-medium text-slate-100 transition duration-200 motion-safe:hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/10">
+                      <Logo aria-hidden="true" className={color} size={20} />
+                      {name}
+                    </span>
+                  </motion.li>
                 ))}
-              </div>
-            </div>
-          </div>
-        </ScrollReveal>
+              </ul>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   )
 }
-
-export default Skills
