@@ -1,0 +1,95 @@
+.contact-panel {
+  --line: #ffffff24;
+  --surface: #ffffff09;
+  --hint: #9caac1;
+  --focus: #a78bfa;
+  background: #0d1325;
+}
+
+[data-theme="light"] .contact-panel {
+  --line: #33415536;
+  --surface: #ffffffcc;
+  --hint: #59677e;
+  --focus: #6d28d9;
+  background: #f8faff;
+}
+
+.contact-profile {
+  background: radial-gradient(ellipse at 15% 5%, #a855f735, transparent 65%),
+              radial-gradient(ellipse at 100% 95%, #06b6d422, transparent 60%), var(--surface);
+}
+
+.contact-link, .contact-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  font-size: 0.925rem;
+  transition: color 180ms, background-color 180ms, border-color 180ms;
+}
+
+.contact-link svg { flex-shrink: 0; }
+
+.contact-icon {
+  width: 44px;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.contact-icon:hover, .contact-link:hover {
+  color: var(--focus);
+  border-color: var(--focus);
+}
+
+#message-form label {
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+#message-form label span {
+  color: var(--hint);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+#message-form :is(input, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 1rem;
+  font-weight: 400;
+  transition: border-color 180ms, box-shadow 180ms;
+}
+
+#message-form :is(input, textarea)::placeholder { color: var(--hint); }
+
+#message-form :is(input, textarea):focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px #8b5cf626;
+}
+
+#message-form {
+  --submit: #047857;
+  --required: #34d399;
+}
+
+#message-form[data-draft="true"] {
+  --submit: #be123c;
+  --required: #fb7185;
+}
+
+[data-theme="light"] #message-form { --required: var(--submit); }
+#message-form strong { color: var(--required); }
+#message-form[data-draft="true"] :required:invalid { border-color: var(--required); }
+#message-form button[type="submit"] {
+  background-color: var(--submit);
+  color: white;
+}
