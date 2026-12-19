@@ -124,13 +124,13 @@ const Hero = () => {
 
           <h1 className="text-2xl xs:text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 animate-gradient bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent break-words">
             {typedText}
-            <span className="animate-blink">|</span>
+            {typedText !== fullText && <span className="animate-blink">|</span>}
           </h1>
 
           <div className="text-base xs:text-lg sm:text-2xl lg:text-3xl text-gray-300 mb-8 animate-fade-in-up animation-delay-300">
             <span className={`bg-gradient-to-r ${roles[currentRoleIndex].gradient} bg-clip-text text-transparent font-semibold`}>
               {roleText}
-              <span className="animate-blink">|</span>
+              {roleText !== roles[currentRoleIndex].text && <span className="animate-blink">|</span>}
             </span>
           </div>
 
