@@ -182,7 +182,7 @@ const Hero = () => {
               View Projects
             </a>
           </Button>
-          <div className="inline-flex rounded-md bg-white/10 backdrop-blur-sm">
+          <div className="inline-flex self-center rounded-md bg-white/10 backdrop-blur-sm">
             <Button asChild variant="outline" size="lg" className="rounded-r-none border-2 border-r-0 border-purple-400/30 bg-transparent px-3 text-white hover:bg-purple-500/20 hover:text-white">
               <a href="https://drive.google.com/uc?export=download&id=1MJvFSRZI61cZL2Oxfn06ImmyYTfQhPFs" aria-label="Download resume" title="Download resume">
                 <Download className="h-4 w-4" aria-hidden="true" />

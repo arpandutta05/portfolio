@@ -3,12 +3,27 @@ import { Button } from "./ui/Button"
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/Card"
 import ScrollReveal from "./ScrollReveal"
 import DocumentViewer from "./DocumentViewer"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 const certificateDrive = "https://drive.google.com/drive/folders/14j9wtmxv3byjFrTc6GzmS86Zk-FiKXOa?usp=sharing"
 
 const Certificates = () => {
   const [showDownload, setShowDownload] = useState(false)
+  const drivePanel = useRef(null)
+
+  useEffect(() => {
+    if (!showDownload) return
+    const timer = setTimeout(() => setShowDownload(false), 5_000)
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) setShowDownload(false)
+    })
+    observer.observe(drivePanel.current)
+    return () => {
+      clearTimeout(timer)
+      observer.disconnect()
+    }
+  }, [showDownload])
+
   const certificates = [
     {
       title: "Java Full Stack Web Development",
@@ -163,7 +178,7 @@ const Certificates = () => {
         </ScrollReveal>
 
         <ScrollReveal animation="zoom-in" delay={200}>
-          <div className="bg-white/5 backdrop-blur-lg rounded-2xl shadow-lg p-6 mb-8 border border-white/10">
+          <div ref={drivePanel} className="bg-white/5 backdrop-blur-lg rounded-2xl shadow-lg p-6 mb-8 border border-white/10">
             <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
               <div className="flex items-center gap-4">
                 <div className="bg-gradient-to-r from-amber-500 to-orange-500 p-3 rounded-xl">
