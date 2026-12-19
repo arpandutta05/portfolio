@@ -3,8 +3,12 @@ import { Button } from "./ui/Button"
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/Card"
 import ScrollReveal from "./ScrollReveal"
 import DocumentViewer from "./DocumentViewer"
+import { useState } from "react"
+
+const certificateDrive = "https://drive.google.com/drive/folders/14j9wtmxv3byjFrTc6GzmS86Zk-FiKXOa?usp=sharing"
 
 const Certificates = () => {
+  const [showDownload, setShowDownload] = useState(false)
   const certificates = [
     {
       title: "Java Full Stack Web Development",
@@ -149,7 +153,7 @@ const Certificates = () => {
         <ScrollReveal animation="fade-up">
           <div className="text-center mb-12 sm:mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-amber-400 via-orange-400 to-red-400 bg-clip-text text-transparent">
-              Certificates & Achievements
+              Certificates
             </h2>
             <div className="w-24 h-1 bg-gradient-to-r from-amber-400 to-red-400 mx-auto rounded-full"></div>
             <p className="text-lg sm:text-xl text-gray-300 mt-6 max-w-2xl mx-auto">
@@ -160,7 +164,7 @@ const Certificates = () => {
 
         <ScrollReveal animation="zoom-in" delay={200}>
           <div className="bg-white/5 backdrop-blur-lg rounded-2xl shadow-lg p-6 mb-8 border border-white/10">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
               <div className="flex items-center gap-4">
                 <div className="bg-gradient-to-r from-amber-500 to-orange-500 p-3 rounded-xl">
                   <FolderOpen className="w-6 h-6 text-white" />
@@ -170,11 +174,24 @@ const Certificates = () => {
                   <p className="text-gray-300">All earned certificates and achievements</p>
                 </div>
               </div>
-              <Button className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white shadow-lg">
-                <Download className="w-4 h-4 mr-2" />
-                Download All
-              </Button>
+              <div className="flex flex-wrap gap-3 md:shrink-0">
+                <Button asChild className="bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 hover:brightness-110">
+                  <a href={certificateDrive} target="_blank" rel="noopener noreferrer">
+                    <Eye aria-hidden="true" className="mr-2 h-4 w-4" /> View All
+                  </a>
+                </Button>
+                <Button type="button" variant="outline" aria-expanded={showDownload}
+                  aria-controls="certificate-download" onClick={() => setShowDownload(open => !open)}
+                  className="border-amber-400/40 bg-amber-400/5 text-amber-200 hover:bg-amber-400/15 hover:text-amber-100">
+                  <Download aria-hidden="true" className="mr-2 h-4 w-4" /> Download
+                </Button>
+              </div>
             </div>
+            <p id="certificate-download" hidden={!showDownload} className="mt-5 border-t border-white/10 pt-4 text-sm leading-6 text-slate-200">
+              <a href={certificateDrive} target="_blank" rel="noopener noreferrer" className="text-amber-300 underline underline-offset-4">Open the Certificates folder</a>
+              {" "}on a computer, select the files you want, then right-click and choose <strong>Download</strong>.
+              To select everything, press Ctrl+A or ⌘A on Mac.
+            </p>
           </div>
         </ScrollReveal>
 

@@ -124,13 +124,13 @@ const Hero = () => {
 
           <h1 className="text-2xl xs:text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 animate-gradient bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent break-words">
             {typedText}
-            {typedText !== fullText && <span className="animate-blink">|</span>}
+            <span className="animate-blink">|</span>
           </h1>
 
           <div className="text-base xs:text-lg sm:text-2xl lg:text-3xl text-gray-300 mb-8 animate-fade-in-up animation-delay-300">
             <span className={`bg-gradient-to-r ${roles[currentRoleIndex].gradient} bg-clip-text text-transparent font-semibold`}>
               {roleText}
-              {roleText !== roles[currentRoleIndex].text && <span className="animate-blink">|</span>}
+              <span className="animate-blink">|</span>
             </span>
           </div>
 
@@ -182,16 +182,18 @@ const Hero = () => {
               View Projects
             </a>
           </Button>
-          <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm border-2 border-purple-400/30 hover:border-purple-400 hover:bg-purple-500/20 text-white transition-all duration-300 px-4">
-            <div className="flex items-center space-x-2">
-              <a href="https://drive.google.com/uc?export=download&id=1ZIVIYrpcdBFAWPF0CRgT6sAsuHKbUhHQ" download onClick={(e) => e.stopPropagation()} className="hover:scale-110 transition-transform" title="Download Resume">
-                <Download className="w-4 h-4 text-white" />
+          <div className="inline-flex rounded-md bg-white/10 backdrop-blur-sm">
+            <Button asChild variant="outline" size="lg" className="rounded-r-none border-2 border-r-0 border-purple-400/30 bg-transparent px-3 text-white hover:bg-purple-500/20 hover:text-white">
+              <a href="https://drive.google.com/uc?export=download&id=1MJvFSRZI61cZL2Oxfn06ImmyYTfQhPFs" aria-label="Download resume" title="Download resume">
+                <Download className="h-4 w-4" aria-hidden="true" />
               </a>
-              <a href="https://drive.google.com/file/d/1ZIVIYrpcdBFAWPF0CRgT6sAsuHKbUhHQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="font-medium text-white hover:underline">
+            </Button>
+            <Button asChild variant="outline" size="lg" className="rounded-l-none border-2 border-l border-purple-400/30 bg-transparent px-4 text-white hover:bg-purple-500/20 hover:text-white">
+              <a href="https://drive.google.com/file/d/1MJvFSRZI61cZL2Oxfn06ImmyYTfQhPFs/view?usp=sharing" target="_blank" rel="noopener noreferrer">
                 View Resume
               </a>
-            </div>
-          </Button>
+            </Button>
+          </div>
         </div>
       </div>
     </section>
