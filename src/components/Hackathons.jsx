@@ -2,7 +2,7 @@
 import { motion, useReducedMotion } from "framer-motion"
 import {
   ArrowUpRight, ChevronLeft, ChevronRight, Code2, Github, MapPin,
-  PackageCheck, RadioTower, ShoppingCart, Stethoscope, Trophy, Users,
+  PackageCheck, RadioTower, ShoppingCart, Stethoscope, TrainFront, Trophy, Users,
 } from "lucide-react"
 
 const events = [
@@ -13,22 +13,29 @@ const events = [
   },
   {
     title: "Binary", year: "2025", location: "KGEC, Kalyani", team: "Quantum Minds",
-    project: "Smart Packaging", icon: RadioTower, accent: "#c4b5fd",
-    description: "Our smart packaging system uses IoT and AI for real-time tracking and security.",
+    project: "Smart Packaging System", icon: RadioTower, accent: "#c4b5fd",
+    description: "We used IoT and AI to track shipments in real time and monitor package security.",
+  },
+  {
+    title: "JISTech 2k25", year: "2025", team: "TechSparks", icon: TrainFront, accent: "#93c5fd",
+    project: "Railway Track Crack & Obstacle Detection System",
+    description: "We built a sensor system that detects track cracks and obstacles, alerts railway staff and shows incident photos and locations on a dashboard.",
   },
   {
     title: "Innovocon", year: "2025", location: "JISCE, Kalyani", team: "TechSparks",
     project: "DocScribd", icon: Stethoscope, accent: "#6ee7b7",
-    description: "A MERN app for booking doctor appointments, with separate access for clinics and patients.",
+    description: "We continued developing DocScribd after Hack-O-NIT. The Innovocon version supported live appointment booking with separate access for patients and clinics.",
     link: "https://docscribd.vercel.app/", github: "https://github.com/arpandutta05/DocScribd",
   },
   {
-    title: "Hack-O-NIT", year: "2024", location: "Kolkata, West Bengal", team: "Quantum Minds",
-    icon: Code2, accent: "#f9a8d4",
+    title: "Hack-O-NIT", year: "2024", location: "Kolkata, West Bengal", team: "TechSparks",
+    project: "DocScribd", icon: Code2, accent: "#f9a8d4",
+    description: "We started developing DocScribd with a focus on helping patients book doctor appointments online.",
   },
   {
-    title: "JISTech 2k23", year: "2023", location: "JISCE, Kalyani",
+    title: "JISTech 2k23", year: "2023", location: "JISCE, Kalyani", team: "TechSparks",
     project: "Smart Shopping Trolley", icon: ShoppingCart, accent: "#fcd34d",
+    description: "We designed a smart trolley to make in-store shopping easier.",
     award: "1st place · CSE department", link: "https://youtu.be/V8KDdFkTdgU",
   },
 ]
@@ -94,7 +101,7 @@ export default function Hackathons() {
                 <div className="font-mono text-xs uppercase tracking-widest">{event.title} / {event.year}</div>
                 <h3 className="mt-2 text-2xl font-bold tracking-tight text-white lg:text-3xl">{event.project || event.title}</h3>
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-300">
-                  <span className="flex items-center gap-2"><MapPin size={16} aria-hidden="true" />{event.location}</span>
+                  {event.location && <span className="flex items-center gap-2"><MapPin size={16} aria-hidden="true" />{event.location}</span>}
                   {event.team && <span className="flex items-center gap-2"><Users size={16} aria-hidden="true" />{event.team}</span>}
                 </div>
                 {event.description && <p className="mt-4 leading-7 text-slate-300">{event.description}</p>}

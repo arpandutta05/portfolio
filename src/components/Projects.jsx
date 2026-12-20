@@ -1,4 +1,4 @@
-import { Activity, ArrowLeft, ArrowRight, ArrowUpRight, Github, Headphones, Sprout, Stethoscope } from "lucide-react"
+import { Activity, ArrowLeft, ArrowRight, ArrowUpRight, Github, Headphones, PaintRoller, Sprout, Stethoscope, TrainFront } from "lucide-react"
 import { useLayoutEffect, useRef, useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import DocumentViewer from "./DocumentViewer"
@@ -7,7 +7,7 @@ const projects = [
   {
     title: "CKD Prediction using ML",
     description:
-      "Developed and deployed a web application using full-stack technologies to predict CKD risk and diagnose cases. Facilitated CSV upload, selection among 4 medical datasets, and download of predicted results.",
+      "Users can upload a CSV or choose a sample dataset to estimate chronic kidney disease risk and download predictions.",
     tech: [
       "Flask",
       "XGBoost",
@@ -25,7 +25,7 @@ const projects = [
   {
     title: "DocScribd - Doctor Appointment Booking",
     description:
-      "Created DocScribd, a MERN stack web app for live doctor appointment booking with role-based access for clinics and patients. Implemented JWT-based authentication and authorization mechanism.",
+      "Patients can book doctor appointments in real time. Clinics and patients have separate accounts with role-based access.",
     tech: ["MongoDB", "Express.js", "React", "Node.js", "JWT"],
     image:
       "https://docscribd.vercel.app/static/media/brand_logo.f58c356d3724b91d5018.png",
@@ -36,7 +36,7 @@ const projects = [
   {
     title: "PlantTribe - Smart Gardening Platform",
     description:
-      "Built PlantTribe, a MERN stack web platform that connects gardeners, farmers, and dealers. Features image-based plant disease detection, compost tracking, and voice-assisted guidance.",
+      "PlantTribe helps growers identify plant diseases from photos, track compost and get voice guidance.",
     tech: ["MERN Stack", "Razorpay", "ML", "Voice Recognition"],
     image:
       "img/PlantTribe.png",
@@ -47,12 +47,38 @@ const projects = [
   {
     title: "Ambient Sound Assistant",
     description:
-      "Built a browser app that lets people hear their surroundings through headphones. Users can adjust microphone gain and listening volume independently, with all audio processed on their device.",
+      "Listen to your surroundings through headphones with separate controls for microphone gain and playback volume. Audio stays on your device.",
     tech: ["Web Audio API", "MediaDevices API", "Vite"],
     image: "/img/AmbientSoundAssistant.png",
     liveDemo: "https://ambientsoundassistant.vercel.app/",
     github: "https://github.com/arpandutta05/AmbientSoundAssistant",
     shortTitle: "Ambient Sound", label: "Audio processing", icon: Headphones, accent: "#fcd34d", screenshot: true,
+  },
+  {
+    title: "Dutta Colour World",
+    description:
+      "Customers can compare paint colours and preview combinations on photos of their own rooms.",
+    tech: ["JavaScript", "CSS", "Vercel"],
+    image: "https://duttacolourworld.vercel.app/room.png",
+    liveDemo: "https://duttacolourworld.vercel.app/",
+    github: "https://github.com/arpandutta05/ColorWorld",
+    shortTitle: "Dutta Colour World", label: "Paint visualizer", icon: PaintRoller, accent: "#fda4af", screenshot: true,
+  },
+  {
+    title: "Railway Track Crack & Obstacle Detection System",
+    shortTitle: "Railway Safety", label: "IoT", icon: TrainFront, accent: "#93c5fd",
+    description:
+      "Sensors detect track cracks and obstacles and trigger Wi-Fi alerts. Railway staff can review fault severity, photos and locations on a dashboard to plan maintenance.",
+    features: [
+      "Automatic crack and obstacle detection",
+      "Real-time fault monitoring and alerts",
+      "ESP32-CAM image capture",
+      "Fault severity classification",
+      "Automatic buzzer warnings",
+      "Location-based incident reports",
+      "Web monitoring dashboard",
+    ],
+    tech: ["IoT", "NodeMCU ESP8266", "ESP32-CAM", "Embedded C/C++", "Arduino IDE", "Ultrasonic Sensors", "IR Sensor", "UART", "Wi-Fi", "REST API"],
   },
 ];
 
@@ -194,6 +220,22 @@ export default function Projects() {
           <motion.article key={index} initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}
             className="mt-7 grid items-center gap-7 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
+            {project.features ? (
+              <div className="rounded-3xl border border-white/10 bg-slate-950 p-6 sm:p-9"
+                style={{ backgroundImage: `radial-gradient(ellipse at 25% 85%, ${project.accent}33, transparent 75%)` }}>
+                <h4 className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest" style={{ color: project.accent }}>
+                  <project.icon aria-hidden="true" /> Key features
+                </h4>
+                <ul className="mt-5 divide-y divide-white/10 text-sm text-slate-200 sm:text-base">
+                  {project.features.map(feature => (
+                    <li key={feature} className="flex items-center gap-3 py-2.5">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: project.accent }} />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : project.liveDemo && (
             <a href={project.liveDemo} target="_blank" rel="noopener noreferrer"
               aria-label={`Open ${project.shortTitle} demo`}
               className="group relative isolate grid min-h-60 place-items-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950 px-4 py-10 sm:min-h-96 sm:px-9">
@@ -213,6 +255,7 @@ export default function Projects() {
                   className={project.screenshot ? "block w-full" : "aspect-[2/1] w-full bg-white object-contain p-5"} />
               </div>
             </a>
+            )}
 
             <div className="lg:py-6">
               <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest" style={{ color: project.accent }}>
@@ -225,14 +268,16 @@ export default function Projects() {
                   <li key={tech} className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-xs text-slate-200">{tech}</li>
                 ))}
               </ul>
-              <div className="mt-7 flex flex-wrap items-center gap-3 text-sm font-semibold">
-                <a href={project.liveDemo} target="_blank" rel="noopener noreferrer"
+              <div className="mt-7 flex flex-wrap items-center gap-3 text-sm font-semibold empty:hidden">
+                {project.liveDemo && <a href={project.liveDemo} target="_blank" rel="noopener noreferrer"
                   className="flex items-center gap-2 rounded-full bg-white px-5 py-3 text-black transition-colors hover:bg-neutral-200">
                   Live demo <ArrowUpRight size={17} />
-                </a>
-                <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border border-white/25 bg-[#141212]/80 px-5 py-3 text-white transition-colors hover:bg-white/15">
-                  <Github size={17} /> View code
-                </a>
+                </a>}
+                {project.github && (
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border border-white/25 bg-[#141212]/80 px-5 py-3 text-white transition-colors hover:bg-white/15">
+                    <Github size={17} /> View code
+                  </a>
+                )}
               </div>
               <DocumentViewer documents={project.documents} title={project.title} />
             </div>
