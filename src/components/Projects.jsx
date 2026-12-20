@@ -1,4 +1,4 @@
-import { Activity, ArrowLeft, ArrowRight, ArrowUpRight, Github, Sprout, Stethoscope } from "lucide-react"
+import { Activity, ArrowLeft, ArrowRight, ArrowUpRight, Github, Headphones, Sprout, Stethoscope } from "lucide-react"
 import { useLayoutEffect, useRef, useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import DocumentViewer from "./DocumentViewer"
@@ -45,15 +45,14 @@ const projects = [
     shortTitle: "PlantTribe", label: "Gardening", icon: Sprout, accent: "#86efac", screenshot: true,
   },
   {
-    title: "DocScribd - Doctor Appointment Booking",
+    title: "Ambient Sound Assistant",
     description:
-      "Created DocScribd, a MERN stack web app for live doctor appointment booking with role-based access for clinics and patients. Implemented JWT-based authentication and authorization mechanism.",
-    tech: ["MongoDB", "Express.js", "React", "Node.js", "JWT"],
-    image:
-      "https://docscribd.vercel.app/static/media/brand_logo.f58c356d3724b91d5018.png",
-    liveDemo: "https://docscribd.vercel.app/",
-    github: "https://github.com/arpandutta05/DocScribd",
-    shortTitle: "DocScribd", label: "Healthcare", icon: Stethoscope, accent: "#c4b5fd",
+      "Built a browser app that lets people hear their surroundings through headphones. Users can adjust microphone gain and listening volume independently, with all audio processed on their device.",
+    tech: ["Web Audio API", "MediaDevices API", "Vite"],
+    image: "/img/AmbientSoundAssistant.png",
+    liveDemo: "https://ambientsoundassistant.vercel.app/",
+    github: "https://github.com/arpandutta05/AmbientSoundAssistant",
+    shortTitle: "Ambient Sound", label: "Audio processing", icon: Headphones, accent: "#fcd34d", screenshot: true,
   },
 ];
 
