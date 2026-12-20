@@ -1,4 +1,4 @@
-import { Activity, ArrowLeft, ArrowRight, ArrowUpRight, Github, Headphones, PaintRoller, Sprout, Stethoscope, TrainFront } from "lucide-react"
+import { Activity, ArrowLeft, ArrowRight, ArrowUpRight, Github, Headphones, PaintRoller, ShoppingCart, Sprout, Stethoscope, TrainFront } from "lucide-react"
 import { useLayoutEffect, useRef, useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 import DocumentViewer from "./DocumentViewer"
@@ -79,6 +79,17 @@ const projects = [
       "Web monitoring dashboard",
     ],
     tech: ["IoT", "NodeMCU ESP8266", "ESP32-CAM", "Embedded C/C++", "Arduino IDE", "Ultrasonic Sensors", "IR Sensor", "UART", "Wi-Fi", "REST API"],
+  },
+  {
+    title: "Smart Shopping Trolley",
+    shortTitle: "Smart Trolley", label: "Smart retail", icon: ShoppingCart, accent: "#fcd34d",
+    description:
+      "Our team, TechSparks, built an IoT trolley to make in-store shopping easier. It won first place in the CSE department at JISTech 2k23.",
+    tech: ["IoT"],
+    image: "https://i.ytimg.com/vi/V8KDdFkTdgU/hqdefault.jpg",
+    screenshot: true,
+    liveDemo: "https://youtu.be/V8KDdFkTdgU",
+    demoLabel: "Watch video",
   },
 ];
 
@@ -271,7 +282,7 @@ export default function Projects() {
               <div className="mt-7 flex flex-wrap items-center gap-3 text-sm font-semibold empty:hidden">
                 {project.liveDemo && <a href={project.liveDemo} target="_blank" rel="noopener noreferrer"
                   className="flex items-center gap-2 rounded-full bg-white px-5 py-3 text-black transition-colors hover:bg-neutral-200">
-                  Live demo <ArrowUpRight size={17} />
+                  {project.demoLabel || "Live demo"} <ArrowUpRight size={17} />
                 </a>}
                 {project.github && (
                   <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-full border border-white/25 bg-[#141212]/80 px-5 py-3 text-white transition-colors hover:bg-white/15">
