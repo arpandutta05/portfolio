@@ -1,7 +1,7 @@
 import React from "react";
 
 const AnimatedBackground = () => (
-  <div className="fixed inset-0 overflow-hidden -z-10 pointer-events-none">
+  <div className="star-effects fixed inset-0 overflow-hidden -z-10 pointer-events-none">
     {/* Gradient blobs */}
     <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob"></div>
     <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob animation-delay-2000"></div>

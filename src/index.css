@@ -102,24 +102,23 @@ animation: gradient-x 8s ease-in-out infinite;
   opacity: 1;
 }
 
-:root[data-theme="dim"] {
-  --background: 225 21% 12%;
-  --foreground: 215 22% 84%;
+:root[data-theme="dark"] {
+  --background: 240 6% 4%;
+  --foreground: 0 0% 98%;
+  --card: 240 4% 9%;
+  --card-foreground: 0 0% 98%;
+  --muted-foreground: 0 0% 68%;
+  --border: 240 4% 20%;
+  color-scheme: dark;
 }
 
-/* Soften highlights without changing layout or intercepting clicks. */
-:root[data-theme="dim"] body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  pointer-events: none;
-  background: rgb(15 18 28 / 24%);
+[data-theme="dark"] main :is([class*="bg-slate-900"], [class*="bg-slate-950"]) {
+  background-color: rgb(22 22 24 / 96%);
 }
 
 :root[data-theme="light"] {
   --background: 0 0% 100%;
-  --foreground: 222 47% 11%;
+  --foreground: 240 6% 4%;
   --card: 0 0% 100%;
   --card-foreground: var(--foreground);
   --muted-foreground: 215 25% 35%;
@@ -127,7 +126,7 @@ animation: gradient-x 8s ease-in-out infinite;
   color-scheme: light;
 }
 
-[data-theme="light"] main :is(.bg-slate-950, [class*="bg-slate-900"], [class*="bg-slate-950/"], [class*="bg-[#141212]"], .bg-amber-950\/60, #SECTION_ID) {
+[data-theme="light"] main :is(.bg-slate-950, [class*="bg-slate-900"], [class*="bg-slate-950/"], [class*="bg-[#141212]"], .bg-amber-950\/60) {
   background-color: rgb(248 250 252 / 96%);
 }
 
@@ -146,6 +145,10 @@ animation: gradient-x 8s ease-in-out infinite;
 [data-theme="light"] main :is(.text-gray-300, .text-gray-400, .text-slate-300),
 [data-theme="light"] main ::placeholder {
   color: #475569;
+}
+
+[data-theme="original"] nav a:is(:hover, :focus-visible, [aria-current="location"]) > .bg-clip-text {
+  color: transparent;
 }
 
 [data-theme="light"] main .bg-clip-text {
@@ -175,4 +178,49 @@ animation: gradient-x 8s ease-in-out infinite;
 [data-theme="light"] #projects a.bg-white {
   background-color: #172033;
   color: white;
+}
+
+/* Keep the star field and colorful accents exclusive to the original design. */
+:is([data-theme="light"], [data-theme="dark"]) main {
+  --ink: hsl(var(--foreground));
+  --paper: hsl(var(--background));
+  --line: hsl(var(--foreground) / 18%);
+}
+
+:is([data-theme="light"], [data-theme="dark"]) main .star-effects {
+  display: none;
+}
+
+:is([data-theme="light"], [data-theme="dark"]) main nav {
+  background-color: var(--paper);
+  box-shadow: none;
+}
+:is([data-theme="light"], [data-theme="dark"]) main nav :is(a, button, div) {
+  border-color: var(--line);
+  box-shadow: none;
+}
+:is([data-theme="light"], [data-theme="dark"]) main nav a[aria-current],
+:is([data-theme="light"], [data-theme="dark"]) main nav :is(button, a):hover {
+  background-color: hsl(var(--foreground) / 9%);
+}
+:is([data-theme="light"], [data-theme="dark"]) main :is(.bg-clip-text, .hero-surname),
+:is([data-theme="light"], [data-theme="dark"]) main nav span,
+:is([data-theme="light"], [data-theme="dark"]) #home :is(p, a:not(.hero-projects)) {
+  color: var(--ink);
+  background-image: none;
+}
+:is([data-theme="light"], [data-theme="dark"]) #home .hero-projects {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: none;
+}
+:is([data-theme="light"], [data-theme="dark"]) #home .hero-portrait::before {
+  background: hsl(var(--foreground) / 12%);
+  box-shadow: none;
+}
+:is([data-theme="light"], [data-theme="dark"]) #home .hero-actions div {
+  border-color: var(--line);
+}
+:is([data-theme="light"], [data-theme="dark"]) main :is(.scroll-ladder, .hero-actions div span) {
+  filter: grayscale(1);
 }

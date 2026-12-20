@@ -30,7 +30,7 @@ const MouseTrail = () => {
   }, [])
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-50">
+    <div className="star-effects fixed inset-0 pointer-events-none z-50">
       {stars.map((star) => (
         <div
           key={star.id}

@@ -1,30 +1,31 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Menu, X, Sun, Moon, Eclipse } from "lucide-react"
+import { Menu, X, Sun, Moon, Sparkles } from "lucide-react"
 
 import { navItems } from "./navItems"
 
-const themes = ["dark", "light", "dim"]
+const themes = ["original", "light", "dark"]
 
 function ThemeButton() {
   const [theme, setTheme] = useState(() => {
     try {
-      const saved = localStorage.getItem("portfolio-theme")
+      const saved = localStorage.getItem("portfolio-theme-v2")
       if (themes.includes(saved)) return saved
+      if (localStorage.getItem("portfolio-theme") === "light") return "light"
     } catch {
       // Private browsing can disable storage.
     }
-    return "dark"
+    return "original"
   })
   const next = themes[(themes.indexOf(theme) + 1) % themes.length]
-  const Icon = { dark: Sun, light: Eclipse, dim: Moon }[theme]
+  const Icon = { light: Sun, dark: Moon, original: Sparkles }[next]
   const label = `Switch to ${next} mode (currently ${theme})`
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     try {
-      localStorage.setItem("portfolio-theme", theme)
+      localStorage.setItem("portfolio-theme-v2", theme)
     } catch {
       // Keep the selected theme for this visit.
     }
@@ -83,7 +84,7 @@ const Navigation = ({ onContact }) => {
                   aria-current={active === item.href ? "location" : undefined}
                   className="group whitespace-nowrap rounded-full px-2 py-2 text-sm font-semibold text-gray-300 transition-colors duration-200 hover:bg-white/10 focus-visible:bg-white/10 aria-[current=location]:bg-white/10 2xl:px-4"
                 >
-                  <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text group-hover:text-transparent group-focus-visible:text-transparent group-aria-[current=location]:text-transparent">
+                  <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text">
                     {item.name}
                   </span>
                 </a>
