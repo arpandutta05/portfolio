@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react"
-import { ArrowDownToLine, ArrowUpToLine } from "lucide-react"
+import { useEffect, useState } from "react"
 
+import { navItems } from "./navItems"
 import "./ScrollLadder.css"
 
 function BambooRails() {
@@ -15,24 +15,22 @@ function BambooRails() {
           <stop offset="1" stopColor="#684327" />
         </linearGradient>
         <linearGradient id="rung" href="#bamboo" x2="0" y2="1" />
-        <pattern id="bamboo-steps" width="40" height="72" patternUnits="userSpaceOnUse">
-          {[16, 52].map(y => (
-            <g key={y} transform={`translate(0 ${y}) rotate(${y === 16 ? 2 : -2} 20 0)`}>
-              <rect x="1" y="-3" width="38" height="6" rx="2" fill="url(#rung)" />
-              {[7, 33].map(x => (
-                <g key={x} transform={`translate(${x} 0)`}>
-                  <rect x="-4" y="-4" width="8" height="8" rx="2" fill="#85512d" />
-                  <path d="M-3 -3L3 3M-3 3L3 -3" stroke="#efbf80" strokeWidth="1.5" />
-                  <path d="M-3 13Q0 15 3 13" stroke="#80512e" fill="none" />
-                </g>
-              ))}
-            </g>
-          ))}
-        </pattern>
       </defs>
       <rect x="4" width="6" height="100%" rx="3" fill="url(#bamboo)" />
       <rect x="30" width="6" height="100%" rx="3" fill="url(#bamboo)" />
-      <rect width="40" height="100%" fill="url(#bamboo-steps)" />
+      {navItems.map(({ href }, index) => (
+        <svg key={href} y={index / (navItems.length - 1) * 100 + "%"} height="1" overflow="visible">
+            <g transform={`translate(0 ${7 - 14 * index / (navItems.length - 1)}) rotate(${index % 2 ? -2 : 2} 20 0)`}>
+            <rect x="1" y="-3" width="38" height="6" rx="2" fill="url(#rung)" />
+            {[7, 33].map(x => (
+                <g key={x} transform={`translate(${x} 0)`}>
+                <rect x="-4" y="-4" width="8" height="8" rx="2" fill="#85512d" />
+              <path d="M-3 -3L3 3M-3 3L3 -3" stroke="#efbf80" strokeWidth="1.5" />
+              </g>
+          ))}
+          </g>
+        </svg>
+      ))}
     </svg>
   )
 }
@@ -43,58 +41,51 @@ function scrollLimit() {
 
 export default function ScrollLadder() {
   const [position, setPosition] = useState(0)
-  const jumpingDown = useRef(false)
+  const [hovered, setHovered] = useState(null)
 
   useEffect(() => {
+    const sections = navItems.map(item => document.querySelector(item.href))
     function syncPosition() {
       const limit = scrollLimit()
-      setPosition(limit ? Math.round(window.scrollY / limit * 1000) : 0)
-    }
-    function finishJump() {
-      if (!jumpingDown.current) return
-      jumpingDown.current = false
-      // Section reveals can change the page height during a long smooth scroll.
-      const bottom = scrollLimit()
-      if (bottom - window.scrollY < 150) window.scrollTo({ top: bottom, behavior: "instant" })
+      const active = sections.findLastIndex(section => section && section.getBoundingClientRect().top <= window.innerHeight * 0.25)
+      setPosition(limit && window.scrollY >= limit - 1 ? sections.length - 1 : Math.max(0, active))
     }
     const observer = new ResizeObserver(syncPosition)
     observer.observe(document.body)
     window.addEventListener("scroll", syncPosition, { passive: true })
     window.addEventListener("resize", syncPosition)
-    document.addEventListener("scrollend", finishJump)
     syncPosition()
     return () => {
       observer.disconnect()
       window.removeEventListener("scroll", syncPosition)
       window.removeEventListener("resize", syncPosition)
-      document.removeEventListener("scrollend", finishJump)
     }
   }, [])
 
-  function jump(top) {
-    jumpingDown.current = top > window.scrollY
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    window.scrollTo({ top, behavior: reduced ? "instant" : "smooth" })
+  function showStep(event) {
+    const { top, height } = event.currentTarget.getBoundingClientRect()
+    // The 14px slider thumb stops 7px from either end.
+    const spacing = (height - 14) / (navItems.length - 1)
+    const offset = event.clientY - top - 7
+    const index = Math.round(offset / spacing)
+    setHovered(navItems[index] && Math.abs(offset - index * spacing) <= 12 ? index : null)
   }
 
-  const button = "grid h-10 w-10 shrink-0 place-items-center rounded-full border border-amber-400/40 bg-slate-900/95 text-amber-200 transition-colors hover:border-amber-300 focus-visible:outline-cyan-400"
-
   return (
-    <div role="group" aria-label="Page scrolling" onPointerDown={() => { jumpingDown.current = false }}
-      className="scroll-ladder fixed bottom-20 right-2 top-20 z-30 hidden w-10 flex-col items-center gap-1 drop-shadow-md 2xl:right-5">
-      <button type="button" title="Scroll to top" aria-label="Scroll to top" className={button} onClick={() => jump(0)}>
-        <ArrowUpToLine size={17} />
-      </button>
-      <div className="relative min-h-0 w-full flex-1">
-        <BambooRails />
-        <input type="range" aria-label="Page position" aria-valuetext={Math.round(position / 10) + "%"}
-          min="0" max="1000" value={position}
-          onChange={event => window.scrollTo({ top: event.target.valueAsNumber / 1000 * scrollLimit(), behavior: "instant" })}
-          className="absolute inset-0 m-0 h-full w-full cursor-ns-resize appearance-none rounded-lg bg-transparent [writing-mode:vertical-lr] focus-visible:outline-cyan-400" />
-      </div>
-      <button type="button" title="Scroll to bottom" aria-label="Scroll to bottom" className={button} onClick={() => jump(scrollLimit())}>
-        <ArrowDownToLine size={17} />
-      </button>
+    <div className="scroll-ladder fixed bottom-20 right-2 top-20 z-30 hidden w-10 drop-shadow-md 2xl:right-5">
+      <BambooRails />
+      <input type="range" aria-label="Page position" aria-valuetext={navItems[position].name}
+        onPointerEnter={showStep} onPointerMove={showStep} onPointerLeave={() => setHovered(null)}
+        min="0" max={navItems.length - 1} value={position}
+        onChange={event => document.querySelector(navItems[event.target.valueAsNumber].href)?.scrollIntoView({ behavior: "instant" })}
+        className="absolute inset-0 m-0 h-full w-full cursor-ns-resize appearance-none rounded-lg bg-transparent [writing-mode:vertical-lr] focus-visible:outline-cyan-400" />
+      {hovered !== null && (
+        <span aria-hidden="true"
+          className="pointer-events-none absolute right-full mr-3 -translate-y-1/2 whitespace-nowrap rounded-md border border-amber-400/40 bg-slate-900 px-3 py-1 text-sm text-amber-100 shadow-lg"
+          style={{ top: `calc(7px + (100% - 14px) * ${hovered / (navItems.length - 1)})` }}>
+          {navItems[hovered].name}
+        </span>
+      )}
     </div>
   )
 }
