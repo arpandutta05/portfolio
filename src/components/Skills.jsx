@@ -2,11 +2,20 @@ import { Code, Database, Wrench, Layers } from "lucide-react"
 import { FaJava } from "react-icons/fa"
 import { VscVscode } from "react-icons/vsc"
 import {
-  SiC, SiCplusplus, SiJavascript, SiHtml5, SiCss3, SiReact, SiNodedotjs,
-  SiMongodb, SiMysql, SiSupabase, SiGooglecolab, SiGit, SiGithub, SiVercel,
+  SiC, SiCplusplus, SiPython, SiJavascript, SiTypescript, SiHtml5, SiCss3, SiReact, SiNodedotjs,
+  SiMongodb, SiMysql, SiSupabase, SiGooglecolab, SiGit, SiGithub, SiRender,
 } from "react-icons/si"
 import ScrollReveal from "./ScrollReveal"
 import { motion, useReducedMotion } from "framer-motion"
+
+function VercelLogo({ size, ...props }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" {...props}>
+      <circle cx="12" cy="12" r="11.5" fill="black" stroke="white" strokeOpacity=".35" />
+      <path d="M12 4.8 19.2 17.2H4.8Z" fill="white" stroke="white" strokeLinejoin="round" />
+    </svg>
+  )
+}
 
 const categories = [
   {
@@ -17,16 +26,18 @@ const categories = [
       ["C", SiC, "text-blue-300"],
       ["C++", SiCplusplus, "text-blue-400"],
       ["Java", FaJava, "text-orange-300"],
+      ["Python", SiPython, "text-yellow-300"],
       ["JavaScript", SiJavascript, "text-yellow-300"],
-      ["HTML", SiHtml5, "text-orange-400"],
-      ["CSS", SiCss3, "text-sky-400"],
+      ["TypeScript", SiTypescript, "text-blue-400"],
     ],
   },
   {
-    title: "Libraries & Runtimes",
+    title: "Web Technologies",
     icon: Layers,
     accent: "bg-purple-400/10 text-purple-300 ring-purple-400/20",
     skills: [
+      ["HTML", SiHtml5, "text-orange-400"],
+      ["CSS", SiCss3, "text-sky-400"],
       ["React", SiReact, "text-cyan-300"],
       ["Node.js", SiNodedotjs, "text-green-400"],
     ],
@@ -50,7 +61,8 @@ const categories = [
       ["Google Colab", SiGooglecolab, "text-amber-400"],
       ["Git", SiGit, "text-orange-400"],
       ["GitHub", SiGithub, "text-white"],
-      ["Vercel", SiVercel, "text-white"],
+      ["Vercel", VercelLogo, "shrink-0"],
+      ["Render", SiRender, "rounded bg-white p-0.5 text-black"],
     ],
   },
 ]
@@ -87,7 +99,7 @@ export default function Skills() {
                 },
               }}
               viewport={{ once: true, amount: 0.15 }}
-              className="grid items-center gap-4 p-5 transition-colors hover:bg-white/[0.025] sm:p-7 md:grid-cols-[16rem_1fr] lg:gap-8 lg:p-8"
+              className="grid items-center gap-4 p-5 transition-colors hover:bg-white/[0.025] sm:p-7 xl:grid-cols-[16rem_1fr] xl:gap-8 xl:p-8"
             >
               <h3 className="flex items-center gap-3 text-base font-semibold text-white sm:text-lg">
                 <span className={`rounded-xl p-3 ring-1 ring-inset ${accent}`}>
@@ -95,7 +107,7 @@ export default function Skills() {
                 </span>
                 {title}
               </h3>
-              <ul className="flex flex-wrap gap-2 sm:gap-3">
+              <ul className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap xl:gap-3">
                 {skills.map(([name, Logo, color]) => (
                   <motion.li
                     key={name}
