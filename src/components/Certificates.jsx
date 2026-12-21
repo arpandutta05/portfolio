@@ -149,33 +149,30 @@ const Certificates = () => {
   ]
 
   return (
-    <section
-      id="certificates"
-      className="py-16 sm:py-20 px-4 bg-gradient-to-br from-amber-50/5 via-orange-50/5 to-red-50/5 relative overflow-hidden"
-    >
-      <div className="absolute inset-0 opacity-10">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 50L60 40L70 50L60 60z' fill='%23f59e0b' fillOpacity='0.3'/%3E%3C/svg%3E\")",
-            backgroundRepeat: "repeat",
-          }}
-        />
-      </div>
+    <section id="certificates" className="relative mx-auto my-6 w-[calc(100%_-_2rem)] sm:w-[calc(100%_-_4rem)] max-w-[84rem] pt-12 sm:pt-16">
+      <ScrollReveal animation="fade-up">
+        <div className="text-center mb-12 sm:mb-16">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-amber-400 via-orange-400 to-red-400 bg-clip-text text-transparent">
+            Certificates
+          </h2>
+          <div className="w-24 h-1 bg-gradient-to-r from-amber-400 to-red-400 mx-auto rounded-full"></div>
+          <p className="text-lg sm:text-xl text-gray-300 mt-6 max-w-2xl mx-auto">
+            Professional certifications and continuous learning journey
+          </p>
+        </div>
+      </ScrollReveal>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        <ScrollReveal animation="fade-up">
-          <div className="text-center mb-12 sm:mb-16">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 bg-gradient-to-r from-amber-400 via-orange-400 to-red-400 bg-clip-text text-transparent">
-              Certificates
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-amber-400 to-red-400 mx-auto rounded-full"></div>
-            <p className="text-lg sm:text-xl text-gray-300 mt-6 max-w-2xl mx-auto">
-              Professional certifications and continuous learning journey
-            </p>
-          </div>
-        </ScrollReveal>
+      <div className="relative overflow-hidden rounded-3xl sm:rounded-[2.5rem] border border-white/10 px-4 py-12 sm:px-8 sm:py-16 shadow-2xl shadow-black/25 bg-gradient-to-br from-amber-50/5 via-orange-50/5 to-red-50/5">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-10">
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "url(\"data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 50L60 40L70 50L60 60z' fill='%23f59e0b' fillOpacity='0.3'/%3E%3C/svg%3E\")",
+              backgroundRepeat: "repeat",
+            }}
+          />
+        </div>
 
         <ScrollReveal animation="zoom-in" delay={200}>
           <div ref={drivePanel} className="bg-white/5 backdrop-blur-lg rounded-2xl shadow-lg p-6 mb-8 border border-white/10">

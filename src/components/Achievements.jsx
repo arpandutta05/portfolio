@@ -1,9 +1,11 @@
 import { Trophy, FileText, Award } from "lucide-react"
 import { Button } from "./ui/Button"
 import ScrollReveal from "./ScrollReveal"
-import DocumentViewer from "./DocumentViewer"
+import { useRef, useState } from "react"
 
 const Achievements = () => {
+  const dialog = useRef(null)
+  const [selected, setSelected] = useState(null)
   const achievements = [
     {
       title: "Winner JISTech2k23",
@@ -13,23 +15,7 @@ const Achievements = () => {
       color: "from-yellow-500 to-orange-500",
       bgColor: "from-yellow-500/10 to-orange-500/10",
       type: "Competition",
-      documents: [
-        // {
-        //   name: "Winner Certificate.pdf",
-        //   url: "https://via.placeholder.com/600x400/EAB308/FFFFFF?text=Winner+Certificate",
-        //   type: "application/pdf",
-        // },
-        // {
-        //   name: "Competition Photo.jpg",
-        //   url: "https://via.placeholder.com/600x400/EAB308/FFFFFF?text=Competition+Photo",
-        //   type: "image/jpeg",
-        // },
-        // {
-        //   name: "Project Presentation.pdf",
-        //   url: "https://via.placeholder.com/600x400/EAB308/FFFFFF?text=Project+Presentation",
-        //   type: "application/pdf",
-        // },
-      ],
+      fileId: "1b8t73P-b9q2XAUn4AZfVNUchEFVMtpvM",
     },
     {
       title: "Patent Published",
@@ -38,18 +24,7 @@ const Achievements = () => {
       color: "from-purple-500 to-pink-500",
       bgColor: "from-purple-500/10 to-pink-500/10",
       type: "Patent",
-      documents: [
-        // {
-        //   name: "Patent Certificate.pdf",
-        //   url: "https://via.placeholder.com/600x400/A855F7/FFFFFF?text=Patent+Certificate",
-        //   type: "application/pdf",
-        // },
-        // {
-        //   name: "Patent Application.pdf",
-        //   url: "https://via.placeholder.com/600x400/A855F7/FFFFFF?text=Patent+Application",
-        //   type: "application/pdf",
-        // },
-      ],
+      fileId: "1UTV1f5ML3kNK2PserCSP8zrkfl75_2Gr",
     },
     {
       title: "Research Paper Published",
@@ -58,18 +33,7 @@ const Achievements = () => {
       color: "from-blue-500 to-cyan-500",
       bgColor: "from-blue-500/10 to-cyan-500/10",
       type: "Publication",
-      documents: [
-        // {
-        //   name: "Research Paper.pdf",
-        //   url: "https://via.placeholder.com/600x400/3B82F6/FFFFFF?text=Research+Paper",
-        //   type: "application/pdf",
-        // },
-        // {
-        //   name: "Publication Certificate.pdf",
-        //   url: "https://via.placeholder.com/600x400/3B82F6/FFFFFF?text=Publication+Certificate",
-        //   type: "application/pdf",
-        // },
-      ],
+      fileId: "1U4w0Aiyi8tSG1OyE-M_7ZBXf17JE0tJZ",
     },
   ]
 
@@ -85,16 +49,16 @@ const Achievements = () => {
           </div>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid auto-rows-fr grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           {achievements.map((achievement, index) => {
             const IconComponent = achievement.icon
             return (
               <ScrollReveal key={index} animation="zoom-in" delay={index * 200}>
-                <div className="group relative overflow-hidden rounded-3xl transition-all duration-700 hover:scale-105">
+                <div className="group relative h-full overflow-hidden rounded-3xl">
                   <div className={`absolute inset-0 bg-gradient-to-br ${achievement.bgColor} opacity-80`}></div>
                   <div className="absolute inset-0 bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl"></div>
 
-                  <div className="relative z-10 p-6 sm:p-8">
+                  <div className="relative z-10 flex h-full flex-col p-6 sm:p-8">
                     <div className="flex items-center justify-between mb-4">
                       <div
                         className={`w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br ${achievement.color} rounded-full flex items-center justify-center transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-lg`}
@@ -112,14 +76,18 @@ const Achievements = () => {
                     <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">{achievement.description}</p>
 
                     <Button
+                      aria-haspopup="dialog"
+                      aria-label={`View details for ${achievement.title}`}
+                      onClick={() => {
+                        setSelected(achievement)
+                        dialog.current.showModal()
+                      }}
                       variant="outline"
                       size="sm"
-                      className="w-full bg-transparent border-white/30 text-white hover:bg-white/10 hover:border-white/50 transition-all duration-300 mb-4"
+                      className="mt-auto w-full bg-transparent border-white/30 text-white hover:bg-white/10 hover:border-white/50 transition-all duration-300"
                     >
                       View Details
                     </Button>
-
-                    <DocumentViewer documents={achievement.documents} title={achievement.title} />
                   </div>
 
                   <div
@@ -131,6 +99,24 @@ const Achievements = () => {
           })}
         </div>
       </div>
+      <dialog
+        ref={dialog}
+        aria-labelledby="achievement-preview-title"
+        onClose={() => setSelected(null)}
+        className="m-auto w-[94vw] max-w-5xl rounded-2xl border border-white/15 bg-slate-900 p-0 text-white backdrop:bg-black/80"
+      >
+        <header className="flex items-center justify-between gap-3 px-4 py-3">
+          <h3 id="achievement-preview-title" className="font-semibold">{selected?.title}</h3>
+          <Button variant="ghost" onClick={() => dialog.current.close()}>Close</Button>
+        </header>
+        {selected && (
+          <iframe
+            title={selected.title}
+            src={`https://drive.google.com/file/d/${selected.fileId}/preview`}
+            className="block h-[75dvh] w-full border-0"
+          />
+        )}
+      </dialog>
     </section>
   )
 }
