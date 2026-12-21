@@ -1,6 +1,11 @@
 ﻿import { Brain, Code, Cpu } from "lucide-react"
-import { DotLottieReact } from "@lottiefiles/dotlottie-react"
+import { lazy, Suspense } from "react"
+import { useInView } from "react-intersection-observer"
 import ScrollReveal from "./ScrollReveal"
+
+const DotLottieReact = lazy(() =>
+  import("@lottiefiles/dotlottie-react").then(module => ({ default: module.DotLottieReact }))
+)
 
 const features = [
   {
@@ -24,6 +29,7 @@ const features = [
 ]
 
 export default function About() {
+  const { ref, inView } = useInView({ fallbackInView: true })
   return (
     <section id="about" aria-labelledby="about-title" className="relative px-4 py-16 sm:py-20">
       <div className="relative z-10 mx-auto max-w-6xl">
@@ -38,13 +44,15 @@ export default function About() {
           <div className="grid overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 shadow-xl backdrop-blur-md md:grid-cols-[2fr_3fr]">
             <div aria-hidden="true" className="relative grid place-items-center overflow-hidden bg-gradient-to-br from-indigo-500/15 via-purple-500/10 to-cyan-500/10">
               <div className="absolute h-2/3 w-2/3 rounded-full bg-indigo-500/20 blur-3xl" />
-              <div className="relative aspect-square w-full max-w-[15rem] sm:max-w-xs md:max-w-md">
-                <DotLottieReact
+              <div ref={ref} className="relative aspect-square w-full max-w-[15rem] sm:max-w-xs md:max-w-md">
+                <Suspense fallback={null}>
+                  {inView && <DotLottieReact
                   src="https://lottie.host/1ea00622-161d-4102-ac33-a449424558de/GgJOf7y2Ka.lottie"
                   loop
                   autoplay
                   className="h-full w-full"
-                />
+                  />}
+                </Suspense>
               </div>
             </div>
 

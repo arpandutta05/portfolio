@@ -14,28 +14,20 @@ import Navigation from "./components/Navigation"
 import ScrollLadder from "./components/ScrollLadder"
 import Monogram from "./components/Monogram"
 import MouseTrail from "./components/MouseTrail"
-import LoadingScreen from "./components/LoadingScreen"
 import Hackathons from "./components/Hackathons"
 import AnimatedBackground from "./components/AnimatedBackground"
 
 function App() {
   const [contactRequest, setContactRequest] = useState(0)
-  const [isLoading, setIsLoading] = useState(true)
-
-  const handleLoadingComplete = () => {
-    setIsLoading(false)
-  }
 
   return (
-    <>
-      {isLoading && <LoadingScreen onLoadingComplete={handleLoadingComplete} />}
-      <main className="min-h-screen relative transition-opacity duration-500">
+      <main className="min-h-screen relative">
         <AnimatedBackground />
         <MouseTrail />
         <Navigation onContact={() => setContactRequest(n => n + 1)} />
-        {!isLoading && <ScrollLadder />}
-        {!isLoading && <Monogram />}
-        {!isLoading && <Hero />}
+        <ScrollLadder />
+        <Monogram />
+        <Hero />
         <About />
         <Education />
         <Skills />
@@ -46,7 +38,6 @@ function App() {
         <Quotes />
         <Contact contactRequest={contactRequest} />
       </main>
-    </>
   )
 }
 

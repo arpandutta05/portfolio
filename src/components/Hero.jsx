@@ -45,7 +45,7 @@ function Portrait() {
       aria-label={label} title={label} onClick={flip}>
       <span className={showVideo ? "portrait-card flipped" : "portrait-card"}>
         <img src="/img/MyImage_1.jpg" alt="Arpan Dutta" width="864" height="1184" fetchPriority="high" />
-        <video ref={video} src="/gif/MyImage.mp4" muted loop playsInline preload="metadata" aria-hidden="true" />
+        <video ref={video} src="/gif/MyImage.mp4" muted loop playsInline preload="none" aria-hidden="true" />
       </span>
     </button>
   )
@@ -71,7 +71,7 @@ export default function Hero() {
     function tick() {
       if (count < introLength) {
         setLetters(++count)
-        timer = setTimeout(tick, count === greeting.length ? 250 : 90)
+        timer = setTimeout(tick, count === greeting.length ? 80 : 25)
         return
       }
 

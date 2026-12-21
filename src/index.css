@@ -71,7 +71,7 @@ body {
 .animate-scroll-left {
   animation: scroll-left 20s linear infinite;
 }
-animation: gradient-x 8s ease-in-out infinite;
+.animate-gradient-x { animation: gradient-x 8s ease-in-out infinite; }
 @keyframes gradient-x {
   0%, 100% {
     background-position: 0% 50%;
