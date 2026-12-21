@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="preload" as="image" href="/gif/loading.gif" />
     <link rel="preload" as="image" href="/img/MyImage_1.jpg" fetchpriority="high" />
     <link rel="icon" type="image/png" href="/img/AD_logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -30,13 +31,6 @@
     </script>
     <style>
       body { margin: 0; background: #020617; color: #f8fafc; }
-      .startup {
-        display: grid;
-        min-height: 100svh;
-        place-content: center;
-        font: 700 1.5rem system-ui, sans-serif;
-        color: #a5f3fc;
-      }
       .fallback { max-width: 42rem; margin: auto; padding: 2rem; font: 1rem/1.6 system-ui, sans-serif; }
       .fallback a { color: #67e8f9; }
       .aspect-w-16 {
@@ -53,9 +47,8 @@
     </style>
   </head>
   <body>
-    <div id="root"><div class="startup" role="status">Arpan Dutta</div></div>
+    <div id="root"></div>
     <noscript>
-      <style>.startup { display: none; }</style>
       <main class="fallback">
         <h1>Arpan Dutta | Full-Stack Developer</h1>
         <p>I build web applications with the MERN stack and Java.</p>

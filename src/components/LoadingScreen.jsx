@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Coffee, Code, Sparkles } from "lucide-react"
 
 const LoadingScreen = ({ onLoadingComplete }) => {
   const [progress, setProgress] = useState(0)
@@ -15,15 +14,16 @@ const LoadingScreen = ({ onLoadingComplete }) => {
   ]
 
   useEffect(() => {
+    let percent = 0
+    let finishTimer
     const progressInterval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(progressInterval)
-          setTimeout(() => onLoadingComplete(), 500)
-          return 100
-        }
-        return prev + 2
-      })
+      percent += 2
+      setProgress(percent)
+      if (percent === 100) {
+        clearInterval(progressInterval)
+        clearInterval(textInterval)
+        finishTimer = setTimeout(onLoadingComplete, 500)
+      }
     }, 50)
 
     const textInterval = setInterval(() => {
@@ -31,6 +31,7 @@ const LoadingScreen = ({ onLoadingComplete }) => {
     }, 800)
 
     return () => {
+      clearTimeout(finishTimer)
       clearInterval(progressInterval)
       clearInterval(textInterval)
     }

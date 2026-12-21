@@ -1,7 +1,6 @@
 "use client"
 
-import { useCallback, useState } from "react"
-import LoadingScreen from "./components/LoadingScreen"
+import { useState } from "react"
 import Hero from "./components/Hero"
 import About from "./components/About"
 import Education from "./components/Education"
@@ -20,20 +19,15 @@ import AnimatedBackground from "./components/AnimatedBackground"
 
 function App() {
   const [contactRequest, setContactRequest] = useState(0)
-  // Keep the animated intro as part of the portfolio experience.
-  const [isLoading, setIsLoading] = useState(true)
-  const finishLoading = useCallback(() => setIsLoading(false), [])
 
   return (
-    <>
-      {isLoading && <LoadingScreen onLoadingComplete={finishLoading} />}
       <main className="min-h-screen relative">
         <AnimatedBackground />
         <MouseTrail />
         <Navigation onContact={() => setContactRequest(n => n + 1)} />
-        {!isLoading && <ScrollLadder />}
-        {!isLoading && <Monogram />}
-        {!isLoading && <Hero />}
+        <ScrollLadder />
+        <Monogram />
+        <Hero />
         <About />
         <Education />
         <Skills />
@@ -44,7 +38,6 @@ function App() {
         <Quotes />
         <Contact contactRequest={contactRequest} />
       </main>
-    </>
   )
 }
 

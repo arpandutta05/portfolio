@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  body { cursor: default; }
+  a[href], button, summary, select, [role="button"] { cursor: pointer; }
+  textarea, input:not([type]), input:is([type="text"], [type="email"], [type="tel"], [type="url"], [type="search"], [type="password"], [type="number"]), [contenteditable="true"] {
+    cursor: text;
+  }
+}
+
 :root {
   --background: 222.2 84% 4.9%;
   --foreground: 210 40% 98%;
