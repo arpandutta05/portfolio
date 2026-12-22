@@ -1,33 +1,17 @@
-import { Award, Download, Eye, FolderOpen, Star, Calendar } from "lucide-react"
+import { Award, Eye, FolderOpen, Star, Calendar } from "lucide-react"
 import { Button } from "./ui/Button"
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/Card"
 import ScrollReveal from "./ScrollReveal"
 import DrivePreview from "./DrivePreview"
-import { useEffect, useRef, useState } from "react"
+import { useState } from "react"
 
 const certificateFolder = {
   title: "Certificates",
   folderId: "14j9wtmxv3byjFrTc6GzmS86Zk-FiKXOa",
 }
-const certificateDrive = `https://drive.google.com/drive/folders/${certificateFolder.folderId}-usp=sharing`
 
 const Certificates = () => {
   const [selected, setSelected] = useState(null)
-  const [showDownload, setShowDownload] = useState(false)
-  const drivePanel = useRef(null)
-
-  useEffect(() => {
-    if (!showDownload) return
-    const timer = setTimeout(() => setShowDownload(false), 5_000)
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) setShowDownload(false)
-    })
-    observer.observe(drivePanel.current)
-    return () => {
-      clearTimeout(timer)
-      observer.disconnect()
-    }
-  }, [showDownload])
 
   const certificates = [
     {
@@ -180,34 +164,24 @@ const Certificates = () => {
         </div>
 
         <ScrollReveal animation="zoom-in" delay={200}>
-          <div ref={drivePanel} className="bg-white/5 backdrop-blur-lg rounded-2xl shadow-lg p-6 mb-8 border border-white/10">
-            <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-              <div className="flex items-center gap-4">
-                <div className="bg-gradient-to-r from-amber-500 to-orange-500 p-3 rounded-xl">
+          <div className="bg-white/5 backdrop-blur-lg rounded-2xl shadow-lg p-4 sm:p-6 mb-8 border border-white/10">
+            <div className="flex flex-col gap-4 sm:gap-5 md:flex-row md:items-center md:justify-between">
+              <div className="flex items-center gap-3 sm:gap-4">
+                <div className="bg-gradient-to-r from-amber-500 to-orange-500 shrink-0 p-2 sm:p-3 rounded-xl">
                   <FolderOpen className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold text-white">Certificate Drive</h3>
-                  <p className="text-gray-300">All earned certificates and achievements</p>
+                  <h3 className="text-lg leading-tight sm:text-2xl font-bold text-white">Certificate Drive</h3>
+                  <p className="mt-1 text-sm sm:mt-0 sm:text-base text-gray-300">All earned certificates and achievements</p>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-3 md:shrink-0">
+              <div className="md:shrink-0">
                 <Button type="button" aria-haspopup="dialog" onClick={() => setSelected(certificateFolder)}
-                  className="bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 hover:brightness-110">
+                  className="w-full min-h-11 md:w-auto md:min-h-0 bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 hover:brightness-110">
                   <Eye aria-hidden="true" className="mr-2 h-4 w-4" /> View All
-                </Button>
-                <Button type="button" variant="outline" aria-expanded={showDownload}
-                  aria-controls="certificate-download" onClick={() => setShowDownload(open => !open)}
-                  className="border-amber-400/40 bg-amber-400/5 text-amber-200 hover:bg-amber-400/15 hover:text-amber-100">
-                  <Download aria-hidden="true" className="mr-2 h-4 w-4" /> Download
                 </Button>
               </div>
             </div>
-            <p id="certificate-download" hidden={!showDownload} className="mt-5 border-t border-white/10 pt-4 text-sm leading-6 text-slate-200">
-              <a href={certificateDrive} target="_blank" rel="noopener noreferrer" className="text-amber-300 underline underline-offset-4">Open the Certificates folder</a>
-              {" "}on a computer, select the files you want, then right-click and choose <strong>Download</strong>.
-              To select everything, press Ctrl+A or ⌘A on Mac.
-            </p>
           </div>
         </ScrollReveal>
 
