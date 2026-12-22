@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
-import { Github, Linkedin, Mail, Phone, Download, ArrowUpRight, Instagram, Twitter } from "lucide-react"
+import { Github, Linkedin, Mail, Phone, Download, ArrowUpRight, Instagram } from "lucide-react"
+import { FaXTwitter } from "react-icons/fa6"
 import DrivePreview from "./DrivePreview"
 import "./Hero.css"
 
@@ -11,7 +12,7 @@ const socialLinks = [
   [Linkedin, "LinkedIn", "https://linkedin.com/in/arpandutta2k26"],
   [Github, "GitHub", "https://github.com/arpandutta05"],
   [Instagram, "Instagram", "https://www.instagram.com/romio.arpan/"],
-  [Twitter, "X", "https://x.com/romioarpan"],
+  [FaXTwitter, "X", "https://x.com/romioarpan"],
 ]
 
 const greeting = "Hello, I'm"

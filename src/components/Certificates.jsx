@@ -2,12 +2,17 @@ import { Award, Download, Eye, FolderOpen, Star, Calendar } from "lucide-react"
 import { Button } from "./ui/Button"
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/Card"
 import ScrollReveal from "./ScrollReveal"
-import DocumentViewer from "./DocumentViewer"
+import DrivePreview from "./DrivePreview"
 import { useEffect, useRef, useState } from "react"
 
-const certificateDrive = "https://drive.google.com/drive/folders/14j9wtmxv3byjFrTc6GzmS86Zk-FiKXOa?usp=sharing"
+const certificateFolder = {
+  title: "Certificates",
+  folderId: "14j9wtmxv3byjFrTc6GzmS86Zk-FiKXOa",
+}
+const certificateDrive = `https://drive.google.com/drive/folders/${certificateFolder.folderId}-usp=sharing`
 
 const Certificates = () => {
+  const [selected, setSelected] = useState(null)
   const [showDownload, setShowDownload] = useState(false)
   const drivePanel = useRef(null)
 
@@ -30,7 +35,7 @@ const Certificates = () => {
       issuer: "Infosys Springboard",
       date: "2025",
       image: "https://d3lhkh3wk022pp.cloudfront.net/content-store/Shared/Shared/Public/lex_auth_012880464547618816347_shared/artifacts/p22.jpg",
-      url: "https://drive.google.com/drive/folders/1BSWikNgvR8t0DQ6uO0DKbsVtvWE1Y-rs?usp=drive_link",
+      fileId: "1tFerMrKFu633rNtIXh-2u80bO7tRMMI7",
       color: "from-blue-500 to-cyan-500",
       type: "Course Completion",
       // documents: [
@@ -187,10 +192,9 @@ const Certificates = () => {
                 </div>
               </div>
               <div className="flex flex-wrap gap-3 md:shrink-0">
-                <Button asChild className="bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 hover:brightness-110">
-                  <a href={certificateDrive} target="_blank" rel="noopener noreferrer">
-                    <Eye aria-hidden="true" className="mr-2 h-4 w-4" /> View All
-                  </a>
+                <Button type="button" aria-haspopup="dialog" onClick={() => setSelected(certificateFolder)}
+                  className="bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 hover:brightness-110">
+                  <Eye aria-hidden="true" className="mr-2 h-4 w-4" /> View All
                 </Button>
                 <Button type="button" variant="outline" aria-expanded={showDownload}
                   aria-controls="certificate-download" onClick={() => setShowDownload(open => !open)}
@@ -273,14 +277,14 @@ const Certificates = () => {
 
                   <Button
                     size="sm"
+                    aria-haspopup="dialog"
+                    aria-label={`View Certificate for ${cert.title}`}
                     className={`w-full bg-gradient-to-r ${cert.color} hover:shadow-lg transform hover:scale-105 transition-all duration-300 text-white mb-4`}
-                    onClick={() => window.open(cert.url, '_blank', 'noopener,noreferrer')}
+                    onClick={() => setSelected(cert)}
                   >
                     <Award className="w-4 h-4 mr-2" />
                     View Certificate
                   </Button>
-
-                  <DocumentViewer documents={cert.documents} title={cert.title} />
                 </CardContent>
 
                 <div
@@ -312,6 +316,7 @@ const Certificates = () => {
           </div>
         </ScrollReveal> */}
       </div>
+      <DrivePreview file={selected} onClose={() => setSelected(null)} />
     </section>
   )
 }

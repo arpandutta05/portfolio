@@ -17,12 +17,20 @@ export default function DrivePreview({ file, onClose }) {
     >
       <header className="flex items-center justify-between gap-3 px-4 py-3">
         <h3 id={titleId} className="font-semibold">{file?.title}</h3>
+        {file?.folderId && (
+          <a href={`https://drive.google.com/drive/folders/${file.folderId}`}
+            target="_blank" rel="noopener noreferrer" className="ml-auto text-sm underline underline-offset-4">
+            Open in Drive
+          </a>
+        )}
         <Button variant="ghost" onClick={() => openDialog.current.close()}>Close</Button>
       </header>
       {file && (
         <iframe
           title={file.title}
-          src={`https://drive.google.com/file/d/${file.fileId}/preview`}
+          src={file.folderId
+            ? `https://drive.google.com/embeddedfolderview?id=${file.folderId}#grid`
+            : `https://drive.google.com/file/d/${file.fileId}/preview`}
           className="block h-[75dvh] w-full border-0"
         />
       )}
