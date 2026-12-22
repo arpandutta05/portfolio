@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react"
 import { Github, Linkedin, Mail, Phone, Download, ArrowUpRight, Instagram, Twitter } from "lucide-react"
+import DrivePreview from "./DrivePreview"
 import "./Hero.css"
+
+const resume = { title: "Arpan Dutta - Resume", fileId: "1MJvFSRZI61cZL2Oxfn06ImmyYTfQhPFs" }
 
 const socialLinks = [
   [Phone, "Call Arpan", "tel:+919547835404"],
@@ -52,6 +55,7 @@ function Portrait() {
 }
 
 export default function Hero() {
+  const [showResume, setShowResume] = useState(false)
   const [letters, setLetters] = useState(0)
   const [role, setRole] = useState("")
 
@@ -115,9 +119,11 @@ export default function Hero() {
               View Projects <ArrowUpRight size={18} />
             </a>
             <div className="flex items-center rounded-full border border-purple-400/40 bg-white/5">
-              <a href="https://drive.google.com/file/d/1MJvFSRZI61cZL2Oxfn06ImmyYTfQhPFs/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="pl-5 pr-3">View Resume</a>
+              <button type="button" aria-haspopup="dialog" onClick={() => setShowResume(true)} className="pl-5 pr-3">
+                View Resume
+              </button>
               <span className="h-5 w-px bg-purple-400/40" />
-              <a href="https://drive.google.com/uc?export=download&id=1MJvFSRZI61cZL2Oxfn06ImmyYTfQhPFs" className="w-11" aria-label="Download resume" title="Download resume">
+              <a href={`https://drive.google.com/uc?export=download&id=${resume.fileId}`} className="w-11" aria-label="Download resume" title="Download resume">
                 <Download size={17} />
               </a>
             </div>
@@ -132,6 +138,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
+      <DrivePreview file={showResume ? resume : null} onClose={() => setShowResume(false)} />
     </section>
   )
 }

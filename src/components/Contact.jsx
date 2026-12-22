@@ -110,7 +110,7 @@ export default function Contact({ contactRequest }) {
             Let's <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text font-serif italic tracking-normal text-transparent">connect.</span>
           </h2>
           <p className="flex items-center gap-2 text-sm text-slate-300">
-            <MapPin size={16} className="text-purple-400" /> Kalyani, West Bengal, India
+            <MapPin size={16} className="text-purple-400" /> Kolkata, West Bengal, India
           </p>
         </header>
 

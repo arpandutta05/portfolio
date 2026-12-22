@@ -1,10 +1,10 @@
 import { Trophy, FileText, Award } from "lucide-react"
 import { Button } from "./ui/Button"
 import ScrollReveal from "./ScrollReveal"
-import { useRef, useState } from "react"
+import DrivePreview from "./DrivePreview"
+import { useState } from "react"
 
 const Achievements = () => {
-  const dialog = useRef(null)
   const [selected, setSelected] = useState(null)
   const achievements = [
     {
@@ -78,10 +78,7 @@ const Achievements = () => {
                     <Button
                       aria-haspopup="dialog"
                       aria-label={`View details for ${achievement.title}`}
-                      onClick={() => {
-                        setSelected(achievement)
-                        dialog.current.showModal()
-                      }}
+                      onClick={() => setSelected(achievement)}
                       variant="outline"
                       size="sm"
                       className="mt-auto w-full bg-transparent border-white/30 text-white hover:bg-white/10 hover:border-white/50 transition-all duration-300"
@@ -99,24 +96,7 @@ const Achievements = () => {
           })}
         </div>
       </div>
-      <dialog
-        ref={dialog}
-        aria-labelledby="achievement-preview-title"
-        onClose={() => setSelected(null)}
-        className="m-auto w-[94vw] max-w-5xl rounded-2xl border border-white/15 bg-slate-900 p-0 text-white backdrop:bg-black/80"
-      >
-        <header className="flex items-center justify-between gap-3 px-4 py-3">
-          <h3 id="achievement-preview-title" className="font-semibold">{selected?.title}</h3>
-          <Button variant="ghost" onClick={() => dialog.current.close()}>Close</Button>
-        </header>
-        {selected && (
-          <iframe
-            title={selected.title}
-            src={`https://drive.google.com/file/d/${selected.fileId}/preview`}
-            className="block h-[75dvh] w-full border-0"
-          />
-        )}
-      </dialog>
+      <DrivePreview file={selected} onClose={() => setSelected(null)} />
     </section>
   )
 }
