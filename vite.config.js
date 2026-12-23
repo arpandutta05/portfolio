@@ -15,7 +15,7 @@ export default defineConfig({
           'property="og:url" content="https://arpandutta.vercel.app/"',
           'property="og:url" content="https://arpandutta.vercel.app/hi/"'
         ));
-        copyFileSync(`${dir}/preview-image.jpg`, `${dir}/arpan-dutta-990583da.jpg`);
+        copyFileSync(`${dir}/preview-image.jpg`, `${dir}/arpan-dutta-eb3924ae.jpg`);
       },
     },
   ],

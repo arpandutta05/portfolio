@@ -147,7 +147,7 @@ export const metadata = {
   "google-site-verification": "your-verification-code",
   "og:title": "Arpan Dutta - Portfolio",
   "og:description": "Welcome to my portfolio website. Explore my projects, skills, and experiences.",
-  "og:image": "https://arpandutta.vercel.app/arpan-dutta-990583da.jpg",
+  "og:image": "https://arpandutta.vercel.app/arpan-dutta-eb3924ae.jpg",
   "og:url": "https://yourwebsite.com",
   "twitter:card": "summary_large_image",
   "twitter:title": "Arpan Dutta - Portfolio",
