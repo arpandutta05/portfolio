@@ -147,10 +147,10 @@ export const metadata = {
   "google-site-verification": "your-verification-code",
   "og:title": "Arpan Dutta - Portfolio",
   "og:description": "Welcome to my portfolio website. Explore my projects, skills, and experiences.",
-  "og:image": "https://arpandutta.vercel.app/arpan-dutta-eb3924ae.jpg",
+  "og:image": "https://arpandutta.vercel.app/arpan-dutta-aaf5fdf6.jpg",
   "og:url": "https://yourwebsite.com",
   "twitter:card": "summary_large_image",
   "twitter:title": "Arpan Dutta - Portfolio",
   "twitter:description": "Welcome to my portfolio website. Explore my projects, skills, and experiences.",
-  "twitter:image": "https://arpandutta.vercel.app/arpan-wave.gif?v=07c6fafc",
+  "twitter:image": "https://arpandutta.vercel.app/arpan-dutta-aaf5fdf6.jpg",
 }
