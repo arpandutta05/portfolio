@@ -39,7 +39,7 @@ const projects = [
       "PlantTribe helps growers identify plant diseases from photos, track compost and get voice guidance.",
     tech: ["MERN Stack", "Razorpay", "ML", "Voice Recognition"],
     image:
-      "img/PlantTribe.png",
+      "/img/PlantTribe.png",
     liveDemo: "https://planttribe.onrender.com/",
     github: "https://github.com/arpandutta05/PlantTribe",
     shortTitle: "PlantTribe", label: "Gardening", icon: Sprout, accent: "#86efac", screenshot: true,
