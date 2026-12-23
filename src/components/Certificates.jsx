@@ -235,7 +235,7 @@ const Certificates = () => {
                 </div>
 
                 <CardHeader className="pb-2">
-                  <CardTitle className="text-lg font-bold text-white group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-amber-400 group-hover:to-orange-400 group-hover:bg-clip-text transition-all duration-300">
+                  <CardTitle className="certificate-title text-lg font-bold text-white group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-amber-400 group-hover:to-orange-400 group-hover:bg-clip-text transition-all duration-300">
                     {cert.title}
                   </CardTitle>
                 </CardHeader>

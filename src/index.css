@@ -146,6 +146,7 @@ body {
   border-color: rgb(71 85 105 / 22%);
 }
 
+[data-theme="light"] main .certificate-title,
 [data-theme="light"] main :is(.text-white, .text-white\/70, .text-slate-100, .text-slate-200, .text-gray-200):not([class*="bg-gradient-"]) {
   color: #172033;
 }
